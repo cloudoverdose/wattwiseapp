@@ -38,7 +38,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S0 | Setup proyek | Nina | Selesai |
 | S1 | Model, exception, l10n | Denis | Selesai |
 | S2 | Hitung kWh dan biaya | Denis | Selesai |
-| S3 | Database, repository, service dasar | Nina | Belum |
+| S3 | Database, repository, service dasar | Nina | Menunggu cek |
 | S4 | Waste Detector, audit, saran jadwal | Nadin | Belum |
 | S5 | What-If Simulator | Denis | Belum |
 | S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Belum |
@@ -155,6 +155,7 @@ Diisi agen di akhir tiap slice, diperiksa oleh kita.
 | 2026-12-11 | S0 | Lolos (No issues found) | Lolos (1/1 tes hijau) | Kosong (lolos) | Folder `lib/` sesuai ARCHITECTURE.md dibuat (dengan `.gitkeep`), `main.dart` menyalakan `sqflite_common_ffi` di desktop dan menampilkan jendela kosong, `.gitignore` standar sudah ada, `widget_test.dart` disesuaikan. Cek manual `flutter run -d windows` di semua laptop anggota belum dijalankan. |
 | 2026-12-11 | S1 | Lolos (No issues found) | Lolos (20/20 tes hijau) | Kosong (lolos) | `core/defaults.dart`, `exceptions/*` (6 file), `l10n/*` (4 file, teks model/error/rekomendasi/jadwal + format & parse angka/tanggal), `models/*` (20 file), serta `device_test`, `household_test`, `strings_test`. Teks UI menyusul di S6. Cek manual baca `device.dart` menunggu pengguna. |
 | 2026-12-11 | S2 | Lolos (No issues found) | Lolos (26/26 tes hijau) | Kosong (lolos) | `CostStrategy`, `FlatRateCostStrategy`, `BlockRateCostStrategy`, `ElectricityCalculator`, `SampleData`, konstanta data contoh di `defaults.dart`, dan `electricity_calculator_test` (312 kWh, flat ~Rp450.746, AC ~Rp312.055, progresif ~Rp491.198). Cek manual kecocokan angka dengan PRD 7.6 dan 7.8 menunggu pengguna. |
+| 2026-12-11 | S3 | Lolos (No issues found) | Lolos (46/46 tes hijau) | Kosong (lolos) | `AppDatabase` Singleton (`PRAGMA foreign_keys = ON`, 4 tabel ARCHITECTURE.md bagian 5, pembungkus `sqflite`), 4 repository abstrak + 4 `InMemory*` + 4 `Sqlite*`, `PasswordHasher` + `Sha256PasswordHasher`, `AuthService`, `DeviceService`, `SettingsService`, serta 7 file tes (`sqlite_*_test`, `auth_service_test`, `device_service_test`, `settings_service_test`). Cek manual tabel, validasi sandi, dan persistensi menunggu pengguna. |
 
 ## 6. Pertanyaan terbuka
 | 1 | S2 | BlockRateCostStrategy memakai satu batas blok (200 kWh, pengali 1,25) dari defaults.dart, bukan daftar blok seperti ARCHITECTURE bagian 3.5. Diterima? | Diterima. Cukup untuk demo, PRD 7.8 memang cuma punya satu batas. Ditulis di laporan. |
