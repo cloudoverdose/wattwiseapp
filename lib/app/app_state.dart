@@ -8,6 +8,7 @@ import '../models/audit_report.dart';
 import '../models/audit_snapshot.dart';
 import '../models/cost_method.dart';
 import '../models/device.dart';
+import '../models/device_type.dart';
 import '../models/user.dart';
 import '../services/auth_service.dart';
 import 'app_container.dart';
@@ -131,6 +132,60 @@ class AppState extends ChangeNotifier {
     await active.auditService.saveReport(report);
     _lastSnapshot = await active.auditService.lastSnapshot();
     notifyListeners();
+  }
+
+  Future<void> addDevice({
+    required DeviceType type,
+    required String name,
+    required double watt,
+    required double hoursPerDay,
+    required int daysPerMonth,
+  }) async {
+    final active = _container;
+    if (active == null) return;
+    await active.deviceService.add(
+      type: type,
+      name: name,
+      watt: watt,
+      hoursPerDay: hoursPerDay,
+      daysPerMonth: daysPerMonth,
+    );
+    await refreshData();
+  }
+
+  Future<void> updateDevice({
+    required int id,
+    required DeviceType type,
+    required String name,
+    required double watt,
+    required double hoursPerDay,
+    required int daysPerMonth,
+  }) async {
+    final active = _container;
+    if (active == null) return;
+    await active.deviceService.update(
+      id: id,
+      type: type,
+      name: name,
+      watt: watt,
+      hoursPerDay: hoursPerDay,
+      daysPerMonth: daysPerMonth,
+    );
+    await refreshData();
+  }
+
+  Future<void> deleteDevice(int id) async {
+    final active = _container;
+    if (active == null) return;
+    await active.deviceService.delete(id);
+    await refreshData();
+  }
+
+  Future<void> loadSampleDevices() async {
+    final active = _container;
+    if (active == null) return;
+    await active.deviceService.loadSample(_strings);
+    await refreshData();
   }
 
   void signOut() {

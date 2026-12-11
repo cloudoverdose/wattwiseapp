@@ -196,4 +196,87 @@ class EnglishStrings extends AppStrings {
 
   @override
   String get tooltipSignOut => 'Sign out';
+
+  @override
+  String get buttonCancel => 'Cancel';
+
+  @override
+  String get buttonSave => 'Save';
+
+  @override
+  String get buttonDelete => 'Delete';
+
+  @override
+  String get invalidNumber => 'Enter a valid number.';
+
+  @override
+  String get buttonAddDevice => 'Add device';
+
+  @override
+  String get buttonLoadSample => 'Load sample data';
+
+  @override
+  String get emptyDevicesTitle => 'No devices yet';
+
+  @override
+  String get emptyDevicesBody =>
+      'Add your first device or load sample data to see how it works.';
+
+  @override
+  String get unitKwh => 'kWh';
+
+  @override
+  String get perMonth => 'per month';
+
+  @override
+  String get dialogAddDevice => 'Add device';
+
+  @override
+  String get dialogEditDevice => 'Edit device';
+
+  @override
+  String get fieldDeviceType => 'Device type';
+
+  @override
+  String get fieldDeviceName => 'Device name';
+
+  @override
+  String get fieldWatt => 'Power (watts)';
+
+  @override
+  String get fieldHours => 'Hours per day';
+
+  @override
+  String get fieldDays => 'Days per month';
+
+  @override
+  String deviceSummary(String watt, String hours, String days) =>
+      '$watt W · $hours h/day · $days days/month';
+
+  @override
+  String get tooltipEdit => 'Edit';
+
+  @override
+  String get tooltipDelete => 'Delete';
+
+  @override
+  String get confirmDeleteTitle => 'Delete device?';
+
+  @override
+  String confirmDeleteBody(String name) => '"$name" will be removed.';
+
+  @override
+  String get confirmSampleTitle => 'Load sample data?';
+
+  @override
+  String get confirmSampleBody => 'This replaces all current devices.';
+
+  @override
+  String get deviceSaved => 'Device saved.';
+
+  @override
+  String get deviceDeleted => 'Device deleted.';
+
+  @override
+  String get sampleLoaded => 'Sample data loaded.';
 }

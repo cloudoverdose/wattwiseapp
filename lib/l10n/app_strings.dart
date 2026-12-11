@@ -70,6 +70,35 @@ abstract class AppStrings {
   String get tooltipHidePassword;
   String get tooltipSignOut;
 
+  // UI strings used by S6c Manage Devices (DESIGN section 9).
+  String get buttonCancel;
+  String get buttonSave;
+  String get buttonDelete;
+  String get invalidNumber;
+  String get buttonAddDevice;
+  String get buttonLoadSample;
+  String get emptyDevicesTitle;
+  String get emptyDevicesBody;
+  String get unitKwh;
+  String get perMonth;
+  String get dialogAddDevice;
+  String get dialogEditDevice;
+  String get fieldDeviceType;
+  String get fieldDeviceName;
+  String get fieldWatt;
+  String get fieldHours;
+  String get fieldDays;
+  String deviceSummary(String watt, String hours, String days);
+  String get tooltipEdit;
+  String get tooltipDelete;
+  String get confirmDeleteTitle;
+  String confirmDeleteBody(String name);
+  String get confirmSampleTitle;
+  String get confirmSampleBody;
+  String get deviceSaved;
+  String get deviceDeleted;
+  String get sampleLoaded;
+
   String formatNumber(double value, {int decimals = 1}) {
     final fixed = value.abs().toStringAsFixed(decimals);
     final parts = fixed.split('.');

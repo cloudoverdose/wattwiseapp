@@ -196,4 +196,87 @@ class IndonesianStrings extends AppStrings {
 
   @override
   String get tooltipSignOut => 'Keluar';
+
+  @override
+  String get buttonCancel => 'Batal';
+
+  @override
+  String get buttonSave => 'Simpan';
+
+  @override
+  String get buttonDelete => 'Hapus';
+
+  @override
+  String get invalidNumber => 'Masukkan angka yang valid.';
+
+  @override
+  String get buttonAddDevice => 'Tambah perangkat';
+
+  @override
+  String get buttonLoadSample => 'Muat data contoh';
+
+  @override
+  String get emptyDevicesTitle => 'Belum ada perangkat';
+
+  @override
+  String get emptyDevicesBody =>
+      'Tambahkan perangkat pertamamu atau muat data contoh untuk mencoba.';
+
+  @override
+  String get unitKwh => 'kWh';
+
+  @override
+  String get perMonth => 'per bulan';
+
+  @override
+  String get dialogAddDevice => 'Tambah perangkat';
+
+  @override
+  String get dialogEditDevice => 'Ubah perangkat';
+
+  @override
+  String get fieldDeviceType => 'Jenis perangkat';
+
+  @override
+  String get fieldDeviceName => 'Nama perangkat';
+
+  @override
+  String get fieldWatt => 'Daya (watt)';
+
+  @override
+  String get fieldHours => 'Jam pakai per hari';
+
+  @override
+  String get fieldDays => 'Hari pakai per bulan';
+
+  @override
+  String deviceSummary(String watt, String hours, String days) =>
+      '$watt W · $hours jam/hari · $days hari/bulan';
+
+  @override
+  String get tooltipEdit => 'Ubah';
+
+  @override
+  String get tooltipDelete => 'Hapus';
+
+  @override
+  String get confirmDeleteTitle => 'Hapus perangkat?';
+
+  @override
+  String confirmDeleteBody(String name) => '"$name" akan dihapus.';
+
+  @override
+  String get confirmSampleTitle => 'Muat data contoh?';
+
+  @override
+  String get confirmSampleBody => 'Ini akan mengganti semua perangkat saat ini.';
+
+  @override
+  String get deviceSaved => 'Perangkat disimpan.';
+
+  @override
+  String get deviceDeleted => 'Perangkat dihapus.';
+
+  @override
+  String get sampleLoaded => 'Data contoh dimuat.';
 }

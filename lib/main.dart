@@ -7,6 +7,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'app/app_state.dart';
 import 'ui/app_shell.dart';
 import 'ui/screens/login_register_screen.dart';
+import 'ui/screens/manage_devices_screen.dart';
 import 'ui/theme.dart';
 import 'ui/widgets/app_card.dart';
 import 'ui/widgets/language_switcher.dart';
@@ -67,7 +68,9 @@ class _WattWiseAppState extends State<WattWiseApp> {
                   onDestinationSelected: (index) =>
                       setState(() => _tabIndex = index),
                   strings: strings,
-                  body: Builder(
+                  body: _tabIndex == 1
+                    ? ManageDevicesScreen(state: _state)
+                    : Builder(
                     builder: (innerContext) {
                       final padding = wattPagePadding(
                         MediaQuery.sizeOf(innerContext).width,
