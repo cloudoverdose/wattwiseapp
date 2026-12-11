@@ -168,6 +168,15 @@ Semua komponen ada di `ui/widgets/`. Layar tidak menulis gaya sendiri.
 
 ## 6. Layar
 
+### 6.0 Splash
+
+Tujuan: layar tunggu saat aplikasi menyiapkan AppDatabase dan AppContainer.
+
+- Latar `background`. Di tengah: logo yang sama dengan Login (kotak 72 × 72, radius 24, `primary`, ikon `bolt_rounded` putih), di bawahnya "WattWise" (`headline`), lalu `CircularProgressIndicator` kecil.
+- Tanpa teks lain dan tanpa jeda buatan. Pindah ke Login begitu siap.
+- Mengikuti mode terang/gelap sistem.
+- Android: latar layar pembuka bawaan memakai warna `background` mode terang dan gelap, termasuk Android 12 ke atas, supaya tidak ada kilatan putih sebelum splash Flutter tampil.
+
 ### 6.1 Login & Register
 
 Tujuan: masuk sebagai Member atau Guest dalam satu layar.
