@@ -36,6 +36,21 @@ abstract class AppStrings {
   String get scheduleAc;
   String get scheduleWashingMachine;
 
+  // UI strings used by S6a shell and basic widgets (DESIGN section 9).
+  String get appName;
+  String get buttonOk;
+  String get dialogErrorTitle;
+  String get tooltipLanguage;
+  String get tooltipToDark;
+  String get tooltipToLight;
+  String get navDashboard;
+  String get navDevices;
+  String get navAudit;
+  String get navWhatIf;
+  String get titleManageDevices;
+  String get titleAuditResults;
+  String get titleWhatIf;
+
   String formatNumber(double value, {int decimals = 1}) {
     final fixed = value.abs().toStringAsFixed(decimals);
     final parts = fixed.split('.');

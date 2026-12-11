@@ -106,4 +106,43 @@ class IndonesianStrings extends AppStrings {
   String get scheduleWashingMachine =>
       'Cuci di siang hari atau akhir pekan sekaligus dalam satu kali, '
       'bukan menyebar sepanjang minggu.';
+
+  @override
+  String get appName => 'WattWise';
+
+  @override
+  String get buttonOk => 'OK';
+
+  @override
+  String get dialogErrorTitle => 'Kesalahan';
+
+  @override
+  String get tooltipLanguage => 'Bahasa';
+
+  @override
+  String get tooltipToDark => 'Ganti ke mode gelap';
+
+  @override
+  String get tooltipToLight => 'Ganti ke mode terang';
+
+  @override
+  String get navDashboard => 'Dashboard';
+
+  @override
+  String get navDevices => 'Perangkat';
+
+  @override
+  String get navAudit => 'Audit';
+
+  @override
+  String get navWhatIf => 'What-If';
+
+  @override
+  String get titleManageDevices => 'Kelola Perangkat';
+
+  @override
+  String get titleAuditResults => 'Hasil Audit';
+
+  @override
+  String get titleWhatIf => 'Simulasi What-If';
 }

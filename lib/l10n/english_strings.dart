@@ -106,4 +106,43 @@ class EnglishStrings extends AppStrings {
   String get scheduleWashingMachine =>
       'Wash during the day or on weekends in one batch '
       'instead of spreading loads across the week.';
+
+  @override
+  String get appName => 'WattWise';
+
+  @override
+  String get buttonOk => 'OK';
+
+  @override
+  String get dialogErrorTitle => 'Error';
+
+  @override
+  String get tooltipLanguage => 'Language';
+
+  @override
+  String get tooltipToDark => 'Switch to dark mode';
+
+  @override
+  String get tooltipToLight => 'Switch to light mode';
+
+  @override
+  String get navDashboard => 'Dashboard';
+
+  @override
+  String get navDevices => 'Devices';
+
+  @override
+  String get navAudit => 'Audit';
+
+  @override
+  String get navWhatIf => 'What-If';
+
+  @override
+  String get titleManageDevices => 'Manage Devices';
+
+  @override
+  String get titleAuditResults => 'Audit Results';
+
+  @override
+  String get titleWhatIf => 'What-If Simulator';
 }

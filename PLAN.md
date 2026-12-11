@@ -41,7 +41,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S3 | Database, repository, service dasar | Nina | Selesai |
 | S4 | Waste Detector, audit, saran jadwal | Nadin | Selesai|
 | S5 | What-If Simulator | Denis | Selesai|
-| S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Belum |
+| S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Menunggu cek |
 | S6b | Login & Register | Nina | Belum |
 | S6c | Manage Devices | Nina | Belum |
 | S6d | Audit Results | Nadin | Belum |
@@ -158,6 +158,7 @@ Diisi agen di akhir tiap slice, diperiksa oleh kita.
 | 2026-12-11 | S3 | Lolos (No issues found) | Lolos (46/46 tes hijau) | Kosong (lolos) | `AppDatabase` Singleton (`PRAGMA foreign_keys = ON`, 4 tabel ARCHITECTURE.md bagian 5, pembungkus `sqflite`), 4 repository abstrak + 4 `InMemory*` + 4 `Sqlite*`, `PasswordHasher` + `Sha256PasswordHasher`, `AuthService`, `DeviceService`, `SettingsService`, serta 7 file tes (`sqlite_*_test`, `auth_service_test`, `device_service_test`, `settings_service_test`). Cek manual tabel, validasi sandi, dan persistensi menunggu pengguna. |
 | 2026-12-11 | S4 | Lolos (No issues found) | Lolos (55/55 tes hijau) | Kosong (lolos) | `WasteRules`, `WasteDetector`, `AuditService` (`AuditRepository?` null untuk Guest), `ScheduleSuggestion`, `SchedulerService` (`Schedulable`), dan `waste_detector_test`, `audit_service_test`, `scheduler_service_test` (data contoh: hanya AC boros ~69%, 9 jam > 8; Kulkas ~23% aman; saran jadwal hanya AC & mesin cuci). Cek manual hasil contoh menunggu pengguna. |
 | 2026-12-11 | S5 | Lolos (No issues found) | Lolos (59/59 tes hijau) | Kosong (lolos) | `Scenario`, `WhatIfResult`, `WhatIfSimulator` (`household.copy()`, tanpa repository, lempar `ArgumentError` saat `deviceId` tidak ada sesuai pertanyaan #3), dan `what_if_simulator_test` (skenario 1-3 PRD 7.7: hemat 48 kWh ~Rp69.346, 6 kWh ~Rp8.668, 2,4 kWh ~Rp3.467; data asli tidak berubah). Cek manual menunggu pengguna. |
+| 2026-12-11 | S6a | Lolos (No issues found) | Lolos (63/63 tes hijau) | Kosong (lolos) | `AppContainer`, `AppState`, `ui/theme.dart` (light/dark + `WattColors`), `AppShell` (NavigationBar < 720 / NavigationRail >= 720), 8 widget dasar, teks dasar S6a di `l10n`, `main.dart` placeholder ganti bahasa/tema, `app_container_test`, `theme_contrast_test`, dan `widget_test`. Cek manual placeholder dan warna menunggu pengguna. |
 
 ## 6. Pertanyaan terbuka
 Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab.
