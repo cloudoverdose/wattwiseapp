@@ -279,4 +279,33 @@ class EnglishStrings extends AppStrings {
 
   @override
   String get sampleLoaded => 'Sample data loaded.';
+
+  @override
+  String sharePercent(int pct) => '$pct% of total';
+
+  @override
+  String get statWasteful => 'Wasteful';
+
+  @override
+  String tariffLine(String tariff, String method) =>
+      'Tariff $tariff/kWh · $method';
+
+  @override
+  String get badgeWasteful => 'Wasteful';
+
+  @override
+  String get tipsTitle => 'Saving tips';
+
+  @override
+  String get scheduleTitle => 'Smart schedule';
+
+  @override
+  String get scheduleSubtitle =>
+      'Suggested usage times for devices you can shift.';
+
+  @override
+  String get buttonSaveAudit => 'Save audit';
+
+  @override
+  String get auditSaved => 'Audit saved.';
 }

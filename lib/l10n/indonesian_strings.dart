@@ -279,4 +279,33 @@ class IndonesianStrings extends AppStrings {
 
   @override
   String get sampleLoaded => 'Data contoh dimuat.';
+
+  @override
+  String sharePercent(int pct) => '$pct% dari total';
+
+  @override
+  String get statWasteful => 'Boros';
+
+  @override
+  String tariffLine(String tariff, String method) =>
+      'Tarif $tariff/kWh · $method';
+
+  @override
+  String get badgeWasteful => 'Boros';
+
+  @override
+  String get tipsTitle => 'Tips hemat';
+
+  @override
+  String get scheduleTitle => 'Jadwal pintar';
+
+  @override
+  String get scheduleSubtitle =>
+      'Saran waktu pakai untuk perangkat yang bisa digeser.';
+
+  @override
+  String get buttonSaveAudit => 'Simpan audit';
+
+  @override
+  String get auditSaved => 'Audit disimpan.';
 }

@@ -44,7 +44,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Selesai |
 | S6b | Login & Register | Nina | Selesai |
 | S6c | Manage Devices | Nina | Selesai |
-| S6d | Audit Results | Nadin | Belum |
+| S6d | Audit Results | Nadin | Menunggu cek |
 | S6e | Dashboard | Nadin | Belum |
 | S6f | What-If Simulator (layar) | Denis | Belum |
 | S6g | Poles: gelap, Indonesia, lebar, skala teks | Febby | Belum |
@@ -161,6 +161,7 @@ Diisi agen di akhir tiap slice, diperiksa oleh kita.
 | 2026-12-11 | S6a | Lolos (No issues found) | Lolos (63/63 tes hijau) | Kosong (lolos) | `AppContainer`, `AppState`, `ui/theme.dart` (light/dark + `WattColors`), `AppShell` (NavigationBar < 720 / NavigationRail >= 720), 8 widget dasar, teks dasar S6a di `l10n`, `main.dart` placeholder ganti bahasa/tema, `app_container_test`, `theme_contrast_test`, dan `widget_test`. Cek manual placeholder dan warna menunggu pengguna. |
 | 2026-12-11 | S6b | Lolos (No issues found) | Lolos (67/67 tes hijau) | Kosong (lolos) | `LoginRegisterScreen`, `HeroImage` (`assets/images/hero_login.png`, `CREDITS.md`, `pubspec.yaml` +`assets/images/`), teks S6b EN/ID di `l10n`, `main.dart` arahkan ke `LoginRegisterScreen` saat belum masuk, serta `login_register_screen_test` & `widget_test`. Cek manual daftar, masuk, Guest, dialog error 2 bahasa, dan sembunyi hero saat keyboard terbuka menunggu pengguna. |
 | 2026-12-11 | S6c | Lolos (No issues found) | Lolos (71/71 tes hijau) | Kosong (lolos) | `ManageDevicesScreen`, `DeviceFormSheet` (bottom sheet < 720, dialog >= 720, `parseNumber`, prefill tambah/ubah), `DeviceIcon`, method perangkat di `AppState`, teks S6c EN/ID di `l10n`, integrasi tab Devices di `main.dart`, dan `manage_devices_screen_test`. Cek manual CRUD, error dialog, Load sample data, dan persistensi Member vs Guest menunggu pengguna. |
+| 2026-12-11 | S6d | Lolos (No issues found) | Lolos (73/73 tes hijau) | Kosong (lolos) | `AuditResultsScreen`, `ShareBar` (animasi 400ms & `Semantics` nama/persen/status boros), `WasteBadge` (ikon+teks), `scheduleSuggestions` di `AppState`, teks S6d EN/ID di `l10n`, integrasi tab Audit di `main.dart`, dan `audit_results_screen_test`. Cek manual data contoh, tips, jadwal, dan tombol Save audit Member vs Guest menunggu pengguna. |
 
 ## 6. Pertanyaan terbuka
 Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab.

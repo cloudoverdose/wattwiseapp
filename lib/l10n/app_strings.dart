@@ -99,6 +99,17 @@ abstract class AppStrings {
   String get deviceDeleted;
   String get sampleLoaded;
 
+  // UI strings used by S6d Audit Results (DESIGN section 9).
+  String sharePercent(int pct);
+  String get statWasteful;
+  String tariffLine(String tariff, String method);
+  String get badgeWasteful;
+  String get tipsTitle;
+  String get scheduleTitle;
+  String get scheduleSubtitle;
+  String get buttonSaveAudit;
+  String get auditSaved;
+
   String formatNumber(double value, {int decimals = 1}) {
     final fixed = value.abs().toStringAsFixed(decimals);
     final parts = fixed.split('.');

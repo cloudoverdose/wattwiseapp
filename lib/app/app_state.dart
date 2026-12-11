@@ -9,8 +9,10 @@ import '../models/audit_snapshot.dart';
 import '../models/cost_method.dart';
 import '../models/device.dart';
 import '../models/device_type.dart';
+import '../models/household.dart';
 import '../models/user.dart';
 import '../services/auth_service.dart';
+import '../services/schedule_suggestion.dart';
 import 'app_container.dart';
 
 class AppState extends ChangeNotifier {
@@ -48,6 +50,12 @@ class AppState extends ChangeNotifier {
   AuditReport? get lastReport => _lastReport;
   AuditSnapshot? get lastSnapshot => _lastSnapshot;
   bool get isLoading => _isLoading;
+
+  List<ScheduleSuggestion> get scheduleSuggestions {
+    final active = _container;
+    if (active == null || _devices.isEmpty) return const [];
+    return active.schedulerService.suggest(Household(_devices), _strings);
+  }
 
   void setLanguage(AppLanguage language) {
     if (_language == language) return;
