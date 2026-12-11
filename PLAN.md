@@ -1,0 +1,163 @@
+# PLAN — WattWise
+
+Status file: **Bergerak**. Diperbarui tiap slice. Dokumen lain (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`) stabil.
+Dibuat: Kamis 10 Des 2026. UAS: **Senin 14 Des 2026**.
+Versi Flutter dan Dart yang dikunci: **Flutter 3.50.2 (stable), Dart 3.14.2**
+
+## 0. Sebelum S0
+
+- [x] Flutter 3.50.2 terpasang dan `flutter doctor` bersih di PC utama.
+- [ ] Semua anggota sudah clone repo dan `flutter run -d windows` jalan (dicek setelah S0).
+
+## 1. Cara pakai
+
+- Satu slice, satu sesi agen, satu commit.
+- Status: **Belum** → **Sedang** → **Menunggu cek** → **Selesai**.
+- Agen mengubah status sampai **Menunggu cek**. Kita yang menulis **Selesai** setelah cek manual.
+- Agen mengisi **Catatan validasi** (bagian 5) di akhir tiap slice.
+
+Prompt standar untuk agen (ganti nomor slice):
+
+```
+Baca AGENTS.md. Kerjakan slice S1 di PLAN.md. Baca bagian ARCHITECTURE.md dan PRD.md yang disebut slice itu.
+Jangan mulai slice lain. Setelah selesai, isi catatan validasi, ubah status ke "Menunggu cek", lalu berhenti.
+```
+
+## 2. Urutan
+
+Kerjakan berurutan dari S0 ke S7, tanpa target harian. UAS Senin 14 Des 2026.
+
+Lima layar di Stitch (`DESIGN.md` bagian 10) dibuat paralel dengan S0 sampai S5 dan siap sebelum S6b.
+
+Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 Smart schedule, riwayat audit (Save audit), teks Indonesia versi sementara. **Waste Detector dan What-If Simulator tidak dipotong**, karena itu nilai jual di demo.
+
+## 3. Daftar slice
+
+| Slice | Isi | PIC | Status |
+|---|---|---|---|
+| S0 | Setup proyek | Nina | Belum |
+| S1 | Model, exception, l10n | Denis | Belum |
+| S2 | Hitung kWh dan biaya | Denis | Belum |
+| S3 | Database, repository, service dasar | Nina | Belum |
+| S4 | Waste Detector, audit, saran jadwal | Nadin | Belum |
+| S5 | What-If Simulator | Denis | Belum |
+| S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Belum |
+| S6b | Login & Register | Nina | Belum |
+| S6c | Manage Devices | Nina | Belum |
+| S6d | Audit Results | Nadin | Belum |
+| S6e | Dashboard | Nadin | Belum |
+| S6f | What-If Simulator (layar) | Denis | Belum |
+| S6g | Poles: gelap, Indonesia, lebar, skala teks | Febby | Belum |
+| S7 | Tes, rapikan, demo, laporan | Febby | Belum |
+
+## 4. Detail slice
+
+Setiap slice punya **Buat**, **Lolos jika** (otomatis), dan **Cek manual** (dilakukan kita). Semua slice juga harus lolos `flutter analyze`, `flutter test`, dan cek lapisan di `AGENTS.md`.
+
+### S0. Setup proyek
+
+- **Buat:** proyek Flutter di folder repo ini (`flutter create . --project-name wattwise --org com.wattwise --platforms=windows,android`; folder repo bernama `wattwiseapp`, nama package tetap `wattwise`), `pubspec.yaml` dengan package dari `ARCHITECTURE.md` bagian 6 (versi persis, tanpa `^`), folder sesuai bagian 2, `main.dart` yang menyalakan `sqflite_common_ffi` di desktop dan menampilkan jendela kosong. Repo git sudah ada (clone dari GitHub), jangan `git init`. Pastikan `.gitignore` standar Flutter ada dan `pubspec.lock` ikut di-commit. README dari GitHub dibiarkan, isinya dilengkapi di S7.
+- **Lolos jika:** `flutter pub get`, `flutter analyze`, dan `flutter test` jalan tanpa error.
+- **Cek manual:** `flutter run -d windows` membuka jendela di **semua laptop anggota**. `flutter --version` di semua laptop sama dengan versi di atas. Folder `web`, `ios`, `macos`, `linux` tidak ada.
+
+### S1. Model, exception, l10n
+
+- **Buat:** `core/defaults.dart`, `l10n/*`, `models/*`, `exceptions/*` (daftar file di `ARCHITECTURE.md` bagian 2). Teks untuk model dan error dulu, teks UI menyusul di S6.
+- **Lolos jika:** `device_test`, `household_test`, `strings_test`.
+- **Cek manual:** baca `device.dart`. Setter memvalidasi, `Refrigerator` tanpa batas jam, `recommendation(strings)` berbeda tiap jenis. `IndonesianStrings` boleh berisi teks sementara, tapi tiap method harus ada.
+
+### S2. Hitung kWh dan biaya
+
+- **Buat:** `cost_strategy`, `flat_rate_cost_strategy`, `block_rate_cost_strategy`, `electricity_calculator`, `sample_data`.
+- **Lolos jika:** `electricity_calculator_test`: data contoh 312 kWh, sekitar Rp450.746, AC sekitar Rp312.055, progresif sekitar Rp491.198.
+- **Cek manual:** angka di tes cocok dengan `PRD.md` bagian 7.6 dan 7.8.
+
+### S3. Database, repository, service dasar
+
+- **Buat:** `data/app_database.dart` (Singleton, `PRAGMA foreign_keys = ON`), semua `*_repository` (abstrak, SQLite, in-memory), `auth_service`, `password_hasher`, `sha256_password_hasher`, `device_service`, `settings_service`.
+- **Lolos jika:** `sqlite_*_test`, `auth_service_test`, `device_service_test`, `settings_service_test`.
+- **Cek manual:** tabel di `ARCHITECTURE.md` bagian 5 sama dengan yang dibuat kode. Kata sandi 7 karakter ditolak, 8 diterima. Data bertahan setelah tutup dan buka database.
+
+### S4. Waste Detector, audit, saran jadwal
+
+- **Buat:** `core/waste_rules.dart`, `waste_detector`, `audit_service`, `scheduler_service`, `schedule_suggestion`.
+- **Lolos jika:** `waste_detector_test`, `audit_service_test`, `scheduler_service_test`.
+- **Cek manual:** data contoh menghasilkan **hanya AC** boros (porsi 69%, 9 jam melewati batas 8). Kulkas 23% tidak boros. Saran jadwal hanya untuk AC dan mesin cuci.
+
+### S5. What-If Simulator
+
+- **Buat:** `scenario`, `what_if_result`, `what_if_simulator`.
+- **Lolos jika:** `what_if_simulator_test`: skenario 1 sampai 3 di `PRD.md` 7.7 (hemat 48 kWh, 6 kWh, 2,4 kWh), data asli tidak berubah.
+- **Cek manual:** skenario 1: sebelum 312,0 kWh, sesudah 264,0 kWh, hemat sekitar Rp69.346.
+
+### S6a. Fondasi UI
+
+- **Buat:** `app/app_container.dart`, `app/app_state.dart`, `ui/theme.dart` (light, dark, `WattColors`), `ui/app_shell.dart`, widget dasar (`app_card`, `primary_button`, `pill_tabs`, `section_header`, `empty_state`, `error_dialog`, `language_switcher`, `theme_toggle`), `main.dart` merakit semuanya.
+- **Lolos jika:** `app_container_test`, `theme_contrast_test`.
+- **Cek manual:** layar placeholder berganti bahasa dan mode terang/gelap. Warna cocok dengan `DESIGN.md` bagian 2.1.
+
+### S6b. Login & Register
+
+- **Buat:** `login_register_screen.dart`, `hero_image`, aset hero di `assets/images/` dan `CREDITS.md`. Teks layar di kedua `AppStrings` (`DESIGN.md` bagian 9).
+- **Cek manual:** daftar Member, masuk, masuk Guest. Email ganda, sandi salah, sandi 7 karakter menampilkan dialog error di kedua bahasa. Hero hilang saat keyboard terbuka.
+
+### S6c. Manage Devices
+
+- **Buat:** `manage_devices_screen.dart`, `device_form_sheet`, `device_icon`, Load sample data.
+- **Cek manual:** tambah, ubah, hapus. Watt negatif dan jam 25 ditolak dengan dialog. Load sample data memuat 5 perangkat dan meminta konfirmasi bila sudah ada data. Member: data masih ada setelah aplikasi ditutup dan dibuka lagi. Guest: data hilang.
+
+### S6d. Audit Results
+
+- **Buat:** `audit_results_screen.dart`, `share_bar`, `waste_badge`, kartu Smart schedule, tombol Save audit (hanya Member).
+- **Cek manual:** dengan data contoh: 312,0 kWh, Rp450,746, 1 boros (AC), tips tampil, jadwal hanya AC dan mesin cuci. Guest tidak melihat Save audit. Menampilkan layar tidak menyimpan apa pun.
+
+### S6e. Dashboard
+
+- **Buat:** `dashboard_screen.dart`, `stat_tile`, kartu Cost settings, kartu Last saved audit, Sign out.
+- **Cek manual:** ubah tarif mengubah semua angka. Ganti Cost method ke Progressive blocks mengubah biaya menjadi sekitar Rp491,198. Guest melihat konfirmasi saat Sign out. Tanpa perangkat tampil keadaan kosong.
+
+### S6f. What-If Simulator (layar)
+
+- **Buat:** `what_if_screen.dart`, `stepper_field`.
+- **Cek manual:** AC dari 9 ke 7 jam: Before 312,0 kWh, After 264,0 kWh, hemat sekitar 48,0 kWh dan Rp69,346. Naikkan jam di atas nilai awal: banner berubah ke kalimat "more". Data perangkat di Manage Devices tidak berubah.
+
+### S6g. Poles
+
+- **Cek manual:** semua layar di mode gelap dan terang, English dan Indonesia. Lebar ≥ 720 memakai rail dan isi maksimal 720. Skala teks sistem 1,3 tanpa overflow. Kontras cocok dengan `DESIGN.md` 2.2. Semua kunci teks di `DESIGN.md` bagian 9 ada di kedua bahasa.
+
+### S7. Tes, rapikan, demo, laporan
+
+- **Lolos jika:** `flutter analyze` bersih, `flutter test` hijau semua, cek lapisan kosong.
+- **Daftar kerja:**
+  - README: cara install dan menjalankan.
+  - `assets/images/CREDITS.md` lengkap.
+  - Laporan: asumsi (tarif, ambang, batas jam, daya contoh, blok progresif, teks Indonesia) ditulis sebagai asumsi kelompok. Cek tarif resmi PLN sebelum angkanya masuk.
+  - Laporan: peta konsep OOP dari `ARCHITECTURE.md` bagian 4. Catat bahwa hash kata sandi cukup untuk prototype.
+  - PPT dan video demo.
+  - Jalankan `flutter build windows` sekali, pastikan hasil build bisa dibuka.
+
+Alur demo (urutan di video):
+1. Daftar Member, masuk.
+2. Manage Devices: Load sample data.
+3. Dashboard: AC sebagai Top consumer, 312,0 kWh, Rp450,746.
+4. Audit Results: AC boros, tips, jadwal. Tekan Save audit.
+5. What-If: AC dari 9 ke 7 jam, tunjukkan hemat sekitar 48,0 kWh.
+6. Dashboard: ganti Cost method ke Progressive blocks, angka berubah.
+7. Ganti bahasa ke Indonesia, lalu mode gelap.
+8. Keluar, masuk Guest, tunjukkan data tidak tersimpan.
+
+## 5. Catatan validasi
+
+Diisi agen di akhir tiap slice, diperiksa oleh kita.
+
+| Tanggal | Slice | `flutter analyze` | `flutter test` | Cek lapisan | Catatan |
+|---|---|---|---|---|---|
+| | | | | | |
+
+## 6. Pertanyaan terbuka
+
+Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab.
+
+| # | Slice | Pertanyaan | Jawaban |
+|---|---|---|---|
+| | | | |
