@@ -308,4 +308,57 @@ class IndonesianStrings extends AppStrings {
 
   @override
   String get auditSaved => 'Audit disimpan.';
+
+  @override
+  String greeting(String name) => 'Halo, $name';
+
+  @override
+  String get guestName => 'Guest';
+
+  @override
+  String get confirmSignOutTitle => 'Keluar?';
+
+  @override
+  String get confirmSignOutGuestBody =>
+      'Data Guest tidak disimpan dan akan hilang.';
+
+  @override
+  String get thisMonth => 'Bulan ini';
+
+  @override
+  String get statDevices => 'Perangkat';
+
+  @override
+  String get topConsumer => 'Paling boros';
+
+  @override
+  String get noWastefulDevices => 'Tidak ada perangkat boros.';
+
+  @override
+  String get costSettings => 'Pengaturan biaya';
+
+  @override
+  String get fieldTariff => 'Tarif (Rp per kWh)';
+
+  @override
+  String get fieldCostMethod => 'Metode hitung';
+
+  @override
+  String get buttonUpdateTariff => 'Ubah tarif';
+
+  @override
+  String get tariffUpdated => 'Tarif diperbarui.';
+
+  @override
+  String get lastSavedAudit => 'Audit tersimpan terakhir';
+
+  @override
+  String get noSavedAudit =>
+      'Belum ada audit tersimpan. Simpan dari layar Hasil Audit.';
+
+  @override
+  String get wastefulDevicesLabel => 'Perangkat boros';
+
+  @override
+  String get noneLabel => 'Tidak ada';
 }

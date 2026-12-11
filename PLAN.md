@@ -45,7 +45,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S6b | Login & Register | Nina | Selesai |
 | S6c | Manage Devices | Nina | Selesai |
 | S6d | Audit Results | Nadin | Selesai |
-| S6e | Dashboard | Nadin | Belum |
+| S6e | Dashboard | Nadin | Menunggu cek |
 | S6f | What-If Simulator (layar) | Denis | Belum |
 | S6g | Poles: gelap, Indonesia, lebar, skala teks | Febby | Belum |
 | S7 | Tes, rapikan, demo, laporan | Febby | Belum |
@@ -162,6 +162,7 @@ Diisi agen di akhir tiap slice, diperiksa oleh kita.
 | 2026-12-11 | S6b | Lolos (No issues found) | Lolos (67/67 tes hijau) | Kosong (lolos) | `LoginRegisterScreen`, `HeroImage` (`assets/images/hero_login.png`, `CREDITS.md`, `pubspec.yaml` +`assets/images/`), teks S6b EN/ID di `l10n`, `main.dart` arahkan ke `LoginRegisterScreen` saat belum masuk, serta `login_register_screen_test` & `widget_test`. Cek manual daftar, masuk, Guest, dialog error 2 bahasa, dan sembunyi hero saat keyboard terbuka menunggu pengguna. |
 | 2026-12-11 | S6c | Lolos (No issues found) | Lolos (71/71 tes hijau) | Kosong (lolos) | `ManageDevicesScreen`, `DeviceFormSheet` (bottom sheet < 720, dialog >= 720, `parseNumber`, prefill tambah/ubah), `DeviceIcon`, method perangkat di `AppState`, teks S6c EN/ID di `l10n`, integrasi tab Devices di `main.dart`, dan `manage_devices_screen_test`. Cek manual CRUD, error dialog, Load sample data, dan persistensi Member vs Guest menunggu pengguna. |
 | 2026-12-11 | S6d | Lolos (No issues found) | Lolos (73/73 tes hijau) | Kosong (lolos) | `AuditResultsScreen`, `ShareBar` (animasi 400ms & `Semantics` nama/persen/status boros), `WasteBadge` (ikon+teks), `scheduleSuggestions` di `AppState`, teks S6d EN/ID di `l10n`, integrasi tab Audit di `main.dart`, dan `audit_results_screen_test`. Cek manual data contoh, tips, jadwal, dan tombol Save audit Member vs Guest menunggu pengguna. |
+| 2026-12-11 | S6e | Lolos (No issues found) | Lolos (77/77 tes hijau) | Kosong (lolos) | `DashboardScreen`, `StatTile`, teks S6e EN/ID di `l10n`, `isExpanded: true` pada `DropdownButtonFormField`, integrasi tab Dashboard di `main.dart`, dan `dashboard_screen_test`. Cek manual ubah tarif, ganti Cost method, konfirmasi Sign out Guest, dan empty state menunggu pengguna. |
 
 ## 6. Pertanyaan terbuka
 Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab.

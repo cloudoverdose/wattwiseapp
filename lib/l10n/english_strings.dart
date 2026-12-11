@@ -308,4 +308,56 @@ class EnglishStrings extends AppStrings {
 
   @override
   String get auditSaved => 'Audit saved.';
+
+  @override
+  String greeting(String name) => 'Hello, $name';
+
+  @override
+  String get guestName => 'Guest';
+
+  @override
+  String get confirmSignOutTitle => 'Sign out?';
+
+  @override
+  String get confirmSignOutGuestBody =>
+      'Guest data is not saved and will be lost.';
+
+  @override
+  String get thisMonth => 'This month';
+
+  @override
+  String get statDevices => 'Devices';
+
+  @override
+  String get topConsumer => 'Top consumer';
+
+  @override
+  String get noWastefulDevices => 'No wasteful devices found.';
+
+  @override
+  String get costSettings => 'Cost settings';
+
+  @override
+  String get fieldTariff => 'Tariff (Rp per kWh)';
+
+  @override
+  String get fieldCostMethod => 'Cost method';
+
+  @override
+  String get buttonUpdateTariff => 'Update tariff';
+
+  @override
+  String get tariffUpdated => 'Tariff updated.';
+
+  @override
+  String get lastSavedAudit => 'Last saved audit';
+
+  @override
+  String get noSavedAudit => 'No saved audit yet. Save one from Audit Results.';
+
+  @override
+  String get wastefulDevicesLabel => 'Wasteful devices';
+
+  @override
+  String get noneLabel => 'None';
 }

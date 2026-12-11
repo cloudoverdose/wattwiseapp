@@ -7,6 +7,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'app/app_state.dart';
 import 'ui/app_shell.dart';
 import 'ui/screens/audit_results_screen.dart';
+import 'ui/screens/dashboard_screen.dart';
 import 'ui/screens/login_register_screen.dart';
 import 'ui/screens/manage_devices_screen.dart';
 import 'ui/theme.dart';
@@ -70,6 +71,10 @@ class _WattWiseAppState extends State<WattWiseApp> {
                       setState(() => _tabIndex = index),
                   strings: strings,
                   body: switch (_tabIndex) {
+                    0 => DashboardScreen(
+                        state: _state,
+                        onSignedOut: () => setState(() => _tabIndex = 0),
+                      ),
                     1 => ManageDevicesScreen(state: _state),
                     2 => AuditResultsScreen(state: _state),
                     _ => Builder(

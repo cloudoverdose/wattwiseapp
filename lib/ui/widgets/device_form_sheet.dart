@@ -216,6 +216,7 @@ class _DeviceFormSheetState extends State<DeviceFormSheet> {
           DropdownButtonFormField<DeviceType>(
             key: const ValueKey('device_type'),
             initialValue: _type,
+            isExpanded: true,
             decoration: InputDecoration(labelText: strings.fieldDeviceType),
             items: [
               for (final type in DeviceType.values)

@@ -110,6 +110,25 @@ abstract class AppStrings {
   String get buttonSaveAudit;
   String get auditSaved;
 
+  // UI strings used by S6e Dashboard (DESIGN section 9).
+  String greeting(String name);
+  String get guestName;
+  String get confirmSignOutTitle;
+  String get confirmSignOutGuestBody;
+  String get thisMonth;
+  String get statDevices;
+  String get topConsumer;
+  String get noWastefulDevices;
+  String get costSettings;
+  String get fieldTariff;
+  String get fieldCostMethod;
+  String get buttonUpdateTariff;
+  String get tariffUpdated;
+  String get lastSavedAudit;
+  String get noSavedAudit;
+  String get wastefulDevicesLabel;
+  String get noneLabel;
+
   String formatNumber(double value, {int decimals = 1}) {
     final fixed = value.abs().toStringAsFixed(decimals);
     final parts = fixed.split('.');
