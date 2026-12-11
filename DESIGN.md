@@ -173,7 +173,7 @@ Semua komponen ada di `ui/widgets/`. Layar tidak menulis gaya sendiri.
 Tujuan: layar tunggu saat aplikasi menyiapkan AppDatabase dan AppContainer.
 
 - Latar `background`. Di tengah: logo yang sama dengan Login (kotak 72 × 72, radius 24, `primary`, ikon `bolt_rounded` putih), di bawahnya "WattWise" (`headline`), lalu `CircularProgressIndicator` kecil.
-- Tanpa teks lain dan tanpa jeda buatan. Pindah ke Login begitu siap.
+- Tanpa teks lain. Splash tampil minimal 2 detik supaya logo terlihat jelas saat demo, lalu pindah ke Login. Kalau persiapan lebih lama dari 2 detik, splash menunggu persiapan selesai, tanpa tambahan jeda.
 - Mengikuti mode terang/gelap sistem.
 - Android: latar layar pembuka bawaan memakai warna `background` mode terang dan gelap, termasuk Android 12 ke atas, supaya tidak ada kilatan putih sebelum splash Flutter tampil.
 
