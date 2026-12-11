@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app_state.dart';
 import '../../exceptions/app_exception.dart';
 import '../theme.dart';
+import '../widgets/app_logo.dart';
 import '../widgets/error_dialog.dart';
 import '../widgets/hero_image.dart';
 import '../widgets/language_switcher.dart';
@@ -144,21 +145,7 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen> {
                     ),
                   ),
                   const SizedBox(height: wattSpaceSm),
-                  Center(
-                    child: Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        color: colors.primary,
-                        borderRadius: BorderRadius.circular(wattRadiusLg),
-                      ),
-                      child: Icon(
-                        Icons.bolt_rounded,
-                        color: colors.onPrimary,
-                        size: 40,
-                      ),
-                    ),
-                  ),
+                  const Center(child: AppLogo()),
                   const SizedBox(height: wattSpaceMd),
                   Text(
                     strings.appName,
