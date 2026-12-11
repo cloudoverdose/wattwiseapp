@@ -51,6 +51,25 @@ abstract class AppStrings {
   String get titleAuditResults;
   String get titleWhatIf;
 
+  // UI strings used by S6b Login & Register (DESIGN section 9).
+  String get tagline;
+  String get requiredField;
+  String get invalidEmail;
+  String get tabSignIn;
+  String get tabRegister;
+  String get fieldName;
+  String get fieldEmail;
+  String get fieldPassword;
+  String get buttonSignIn;
+  String get buttonCreateAccount;
+  String get buttonContinueGuest;
+  String get dividerOr;
+  String get guestNote;
+  String get passwordHint;
+  String get tooltipShowPassword;
+  String get tooltipHidePassword;
+  String get tooltipSignOut;
+
   String formatNumber(double value, {int decimals = 1}) {
     final fixed = value.abs().toStringAsFixed(decimals);
     final parts = fixed.split('.');

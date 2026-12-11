@@ -6,6 +6,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'app/app_state.dart';
 import 'ui/app_shell.dart';
+import 'ui/screens/login_register_screen.dart';
 import 'ui/theme.dart';
 import 'ui/widgets/app_card.dart';
 import 'ui/widgets/language_switcher.dart';
@@ -18,7 +19,7 @@ void main() {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
   }
-  runApp(WattWiseApp());
+  runApp(const WattWiseApp());
 }
 
 class WattWiseApp extends StatefulWidget {
@@ -40,6 +41,7 @@ class _WattWiseAppState extends State<WattWiseApp> {
       listenable: _state,
       builder: (context, _) {
         final strings = _state.strings;
+        final user = _state.currentUser;
         final titles = [
           strings.navDashboard,
           strings.titleManageDevices,
@@ -58,57 +60,67 @@ class _WattWiseAppState extends State<WattWiseApp> {
             Locale('en'),
             Locale('id'),
           ],
-          home: AppShell(
-            selectedIndex: _tabIndex,
-            onDestinationSelected: (index) =>
-                setState(() => _tabIndex = index),
-            strings: strings,
-            body: Builder(
-              builder: (innerContext) {
-                final padding =
-                    wattPagePadding(MediaQuery.sizeOf(innerContext).width);
-                return SingleChildScrollView(
-                  padding: EdgeInsets.all(padding),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              titles[_tabIndex],
-                              style: Theme.of(innerContext)
-                                  .textTheme
-                                  .headlineMedium,
+          home: user == null
+              ? LoginRegisterScreen(state: _state)
+              : AppShell(
+                  selectedIndex: _tabIndex,
+                  onDestinationSelected: (index) =>
+                      setState(() => _tabIndex = index),
+                  strings: strings,
+                  body: Builder(
+                    builder: (innerContext) {
+                      final padding = wattPagePadding(
+                        MediaQuery.sizeOf(innerContext).width,
+                      );
+                      return SingleChildScrollView(
+                        padding: EdgeInsets.all(padding),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    titles[_tabIndex],
+                                    style: Theme.of(innerContext)
+                                        .textTheme
+                                        .headlineMedium,
+                                  ),
+                                ),
+                                LanguageSwitcher.menu(
+                                  current: _state.language,
+                                  strings: strings,
+                                  onChanged: _state.setLanguage,
+                                ),
+                                ThemeToggle(
+                                  strings: strings,
+                                  onToggle: _state.toggleTheme,
+                                ),
+                                IconButton(
+                                  constraints: const BoxConstraints(
+                                    minWidth: wattMinTouchTarget,
+                                    minHeight: wattMinTouchTarget,
+                                  ),
+                                  tooltip: strings.tooltipSignOut,
+                                  onPressed: () {
+                                    setState(() => _tabIndex = 0);
+                                    _state.signOut();
+                                  },
+                                  icon: const Icon(Icons.logout_rounded),
+                                ),
+                              ],
                             ),
-                          ),
-                          LanguageSwitcher.menu(
-                            current: _state.language,
-                            strings: strings,
-                            onChanged: _state.setLanguage,
-                          ),
-                          ThemeToggle(
-                            strings: strings,
-                            onToggle: _state.toggleTheme,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: wattSpaceLg),
-                      AppCard(
-                        highlight: true,
-                        child: SectionHeader(title: strings.appName),
-                      ),
-                      const SizedBox(height: wattSpaceLg),
-                      LanguageSwitcher.segmented(
-                        current: _state.language,
-                        onChanged: _state.setLanguage,
-                      ),
-                    ],
+                            const SizedBox(height: wattSpaceLg),
+                            AppCard(
+                              highlight: true,
+                              child: SectionHeader(title: user.displayName),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
-          ),
+                ),
         );
       },
     );

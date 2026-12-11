@@ -145,4 +145,55 @@ class IndonesianStrings extends AppStrings {
 
   @override
   String get titleWhatIf => 'Simulasi What-If';
+
+  @override
+  String get tagline => 'Ketahui ke mana listrikmu terpakai.';
+
+  @override
+  String get requiredField => 'Kolom ini wajib diisi.';
+
+  @override
+  String get invalidEmail => 'Masukkan alamat email yang valid.';
+
+  @override
+  String get tabSignIn => 'Masuk';
+
+  @override
+  String get tabRegister => 'Daftar';
+
+  @override
+  String get fieldName => 'Nama';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldPassword => 'Kata sandi';
+
+  @override
+  String get buttonSignIn => 'Masuk';
+
+  @override
+  String get buttonCreateAccount => 'Buat akun';
+
+  @override
+  String get buttonContinueGuest => 'Lanjut sebagai Guest';
+
+  @override
+  String get dividerOr => 'atau';
+
+  @override
+  String get guestNote => 'Data Guest tidak disimpan setelah aplikasi ditutup.';
+
+  @override
+  String get passwordHint => 'Minimal 8 karakter.';
+
+  @override
+  String get tooltipShowPassword => 'Tampilkan kata sandi';
+
+  @override
+  String get tooltipHidePassword => 'Sembunyikan kata sandi';
+
+  @override
+  String get tooltipSignOut => 'Keluar';
 }

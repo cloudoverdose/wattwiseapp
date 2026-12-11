@@ -42,7 +42,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S4 | Waste Detector, audit, saran jadwal | Nadin | Selesai|
 | S5 | What-If Simulator | Denis | Selesai|
 | S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Selesai |
-| S6b | Login & Register | Nina | Belum |
+| S6b | Login & Register | Nina | Menunggu cek |
 | S6c | Manage Devices | Nina | Belum |
 | S6d | Audit Results | Nadin | Belum |
 | S6e | Dashboard | Nadin | Belum |
@@ -159,6 +159,7 @@ Diisi agen di akhir tiap slice, diperiksa oleh kita.
 | 2026-12-11 | S4 | Lolos (No issues found) | Lolos (55/55 tes hijau) | Kosong (lolos) | `WasteRules`, `WasteDetector`, `AuditService` (`AuditRepository?` null untuk Guest), `ScheduleSuggestion`, `SchedulerService` (`Schedulable`), dan `waste_detector_test`, `audit_service_test`, `scheduler_service_test` (data contoh: hanya AC boros ~69%, 9 jam > 8; Kulkas ~23% aman; saran jadwal hanya AC & mesin cuci). Cek manual hasil contoh menunggu pengguna. |
 | 2026-12-11 | S5 | Lolos (No issues found) | Lolos (59/59 tes hijau) | Kosong (lolos) | `Scenario`, `WhatIfResult`, `WhatIfSimulator` (`household.copy()`, tanpa repository, lempar `ArgumentError` saat `deviceId` tidak ada sesuai pertanyaan #3), dan `what_if_simulator_test` (skenario 1-3 PRD 7.7: hemat 48 kWh ~Rp69.346, 6 kWh ~Rp8.668, 2,4 kWh ~Rp3.467; data asli tidak berubah). Cek manual menunggu pengguna. |
 | 2026-12-11 | S6a | Lolos (No issues found) | Lolos (63/63 tes hijau) | Kosong (lolos) | `AppContainer`, `AppState`, `ui/theme.dart` (light/dark + `WattColors`), `AppShell` (NavigationBar < 720 / NavigationRail >= 720), 8 widget dasar, teks dasar S6a di `l10n`, `main.dart` placeholder ganti bahasa/tema, `app_container_test`, `theme_contrast_test`, dan `widget_test`. Cek manual placeholder dan warna menunggu pengguna. |
+| 2026-12-11 | S6b | Lolos (No issues found) | Lolos (67/67 tes hijau) | Kosong (lolos) | `LoginRegisterScreen`, `HeroImage` (`assets/images/hero_login.png`, `CREDITS.md`, `pubspec.yaml` +`assets/images/`), teks S6b EN/ID di `l10n`, `main.dart` arahkan ke `LoginRegisterScreen` saat belum masuk, serta `login_register_screen_test` & `widget_test`. Cek manual daftar, masuk, Guest, dialog error 2 bahasa, dan sembunyi hero saat keyboard terbuka menunggu pengguna. |
 
 ## 6. Pertanyaan terbuka
 Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab.

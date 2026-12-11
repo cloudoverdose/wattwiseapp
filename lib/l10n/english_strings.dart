@@ -145,4 +145,55 @@ class EnglishStrings extends AppStrings {
 
   @override
   String get titleWhatIf => 'What-If Simulator';
+
+  @override
+  String get tagline => 'Know where your electricity goes.';
+
+  @override
+  String get requiredField => 'This field is required.';
+
+  @override
+  String get invalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get tabSignIn => 'Sign in';
+
+  @override
+  String get tabRegister => 'Register';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get buttonSignIn => 'Sign in';
+
+  @override
+  String get buttonCreateAccount => 'Create account';
+
+  @override
+  String get buttonContinueGuest => 'Continue as guest';
+
+  @override
+  String get dividerOr => 'or';
+
+  @override
+  String get guestNote => 'Guest data is not saved after you close the app.';
+
+  @override
+  String get passwordHint => 'At least 8 characters.';
+
+  @override
+  String get tooltipShowPassword => 'Show password';
+
+  @override
+  String get tooltipHidePassword => 'Hide password';
+
+  @override
+  String get tooltipSignOut => 'Sign out';
 }
