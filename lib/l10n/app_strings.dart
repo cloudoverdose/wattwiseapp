@@ -129,6 +129,17 @@ abstract class AppStrings {
   String get wastefulDevicesLabel;
   String get noneLabel;
 
+  // UI strings used by S6f What-If Simulator (DESIGN section 9).
+  String get chooseDevice;
+  String currentValue(String value);
+  String get buttonReset;
+  String get resultBefore;
+  String get resultAfter;
+  String saveSentence(String kwh, String money);
+  String extraSentence(String kwh, String money);
+  String get whatIfHint;
+  String get simulationNote;
+
   String formatNumber(double value, {int decimals = 1}) {
     final fixed = value.abs().toStringAsFixed(decimals);
     final parts = fixed.split('.');

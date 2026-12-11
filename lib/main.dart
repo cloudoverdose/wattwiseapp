@@ -10,11 +10,8 @@ import 'ui/screens/audit_results_screen.dart';
 import 'ui/screens/dashboard_screen.dart';
 import 'ui/screens/login_register_screen.dart';
 import 'ui/screens/manage_devices_screen.dart';
+import 'ui/screens/what_if_screen.dart';
 import 'ui/theme.dart';
-import 'ui/widgets/app_card.dart';
-import 'ui/widgets/language_switcher.dart';
-import 'ui/widgets/section_header.dart';
-import 'ui/widgets/theme_toggle.dart';
 
 void main() {
   if (!kIsWeb &&
@@ -45,12 +42,6 @@ class _WattWiseAppState extends State<WattWiseApp> {
       builder: (context, _) {
         final strings = _state.strings;
         final user = _state.currentUser;
-        final titles = [
-          strings.navDashboard,
-          strings.titleManageDevices,
-          strings.titleAuditResults,
-          strings.titleWhatIf,
-        ];
 
         return MaterialApp(
           title: strings.appName,
@@ -77,59 +68,7 @@ class _WattWiseAppState extends State<WattWiseApp> {
                       ),
                     1 => ManageDevicesScreen(state: _state),
                     2 => AuditResultsScreen(state: _state),
-                    _ => Builder(
-                      builder: (innerContext) {
-                      final padding = wattPagePadding(
-                        MediaQuery.sizeOf(innerContext).width,
-                      );
-                      return SingleChildScrollView(
-                        padding: EdgeInsets.all(padding),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    titles[_tabIndex],
-                                    style: Theme.of(innerContext)
-                                        .textTheme
-                                        .headlineMedium,
-                                  ),
-                                ),
-                                LanguageSwitcher.menu(
-                                  current: _state.language,
-                                  strings: strings,
-                                  onChanged: _state.setLanguage,
-                                ),
-                                ThemeToggle(
-                                  strings: strings,
-                                  onToggle: _state.toggleTheme,
-                                ),
-                                IconButton(
-                                  constraints: const BoxConstraints(
-                                    minWidth: wattMinTouchTarget,
-                                    minHeight: wattMinTouchTarget,
-                                  ),
-                                  tooltip: strings.tooltipSignOut,
-                                  onPressed: () {
-                                    setState(() => _tabIndex = 0);
-                                    _state.signOut();
-                                  },
-                                  icon: const Icon(Icons.logout_rounded),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: wattSpaceLg),
-                            AppCard(
-                              highlight: true,
-                              child: SectionHeader(title: user.displayName),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
+                    _ => WhatIfScreen(state: _state),
                   },
                 ),
         );

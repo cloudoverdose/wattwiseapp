@@ -46,7 +46,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S6c | Manage Devices | Nina | Selesai |
 | S6d | Audit Results | Nadin | Selesai |
 | S6e | Dashboard | Nadin | Selesai |
-| S6f | What-If Simulator (layar) | Denis | Belum |
+| S6f | What-If Simulator (layar) | Denis | Menunggu cek |
 | S6g | Poles: gelap, Indonesia, lebar, skala teks | Febby | Belum |
 | S7 | Tes, rapikan, demo, laporan | Febby | Belum |
 
@@ -163,6 +163,7 @@ Diisi agen di akhir tiap slice, diperiksa oleh kita.
 | 2026-12-11 | S6c | Lolos (No issues found) | Lolos (71/71 tes hijau) | Kosong (lolos) | `ManageDevicesScreen`, `DeviceFormSheet` (bottom sheet < 720, dialog >= 720, `parseNumber`, prefill tambah/ubah), `DeviceIcon`, method perangkat di `AppState`, teks S6c EN/ID di `l10n`, integrasi tab Devices di `main.dart`, dan `manage_devices_screen_test`. Cek manual CRUD, error dialog, Load sample data, dan persistensi Member vs Guest menunggu pengguna. |
 | 2026-12-11 | S6d | Lolos (No issues found) | Lolos (73/73 tes hijau) | Kosong (lolos) | `AuditResultsScreen`, `ShareBar` (animasi 400ms & `Semantics` nama/persen/status boros), `WasteBadge` (ikon+teks), `scheduleSuggestions` di `AppState`, teks S6d EN/ID di `l10n`, integrasi tab Audit di `main.dart`, dan `audit_results_screen_test`. Cek manual data contoh, tips, jadwal, dan tombol Save audit Member vs Guest menunggu pengguna. |
 | 2026-12-11 | S6e | Lolos (No issues found) | Lolos (77/77 tes hijau) | Kosong (lolos) | `DashboardScreen`, `StatTile`, teks S6e EN/ID di `l10n`, `isExpanded: true` pada `DropdownButtonFormField`, integrasi tab Dashboard di `main.dart`, dan `dashboard_screen_test`. Cek manual ubah tarif, ganti Cost method, konfirmasi Sign out Guest, dan empty state menunggu pengguna. |
+| 2026-12-11 | S6f | Lolos (No issues found) | Lolos (80/80 tes hijau) | Kosong (lolos) | `WhatIfScreen`, `StepperField` (target 48x48, batas & langkah `whatIfHoursStep`/`whatIfDaysStep` dari `defaults.dart`), `simulate` di `AppState`, teks S6f EN/ID di `l10n`, integrasi tab What-If di `main.dart` (semua placeholder layar terhapus), dan `what_if_screen_test`. Cek manual AC 9->7 jam dan banner hemat/"more" menunggu pengguna. |
 
 ## 6. Pertanyaan terbuka
 Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab.
@@ -178,3 +179,4 @@ Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab
 | 4 | S6a | GlobalMaterialLocalizations diambil dari material_ui karena versi flutter_localizations deprecated di Flutter 3.50.2. | Diterima. flutter_localizations tetap di pubspec. |
 
 | 5 | S6c | Tombol ubah dan hapus di baris bawah kartu, bukan sebaris dengan kWh, supaya aman di lebar 390 dan skala teks 1,3. | Diterima. |
+| 6 | S6f | Konstanta langkah stepper (`0,5` untuk jam/hari dan `1` untuk hari/bulan) belum ada di `lib/core/defaults.dart`. Apakah boleh menambah `whatIfHoursStep = 0.5` dan `whatIfDaysStep = 1` di `lib/core/defaults.dart` sesuai DESIGN 6.5? | | Boleh. Tambah whatIfHoursStep = 0.5 dan whatIfDaysStep = 1 di defaults.dart, sumber DESIGN.md 6.5. Batas min dan maks stepper memakai konstanta jam dan hari yang sudah ada di defaults.dart, jangan dibuat ulang.

@@ -12,7 +12,9 @@ import '../models/device_type.dart';
 import '../models/household.dart';
 import '../models/user.dart';
 import '../services/auth_service.dart';
+import '../services/scenario.dart';
 import '../services/schedule_suggestion.dart';
+import '../services/what_if_result.dart';
 import 'app_container.dart';
 
 class AppState extends ChangeNotifier {
@@ -55,6 +57,12 @@ class AppState extends ChangeNotifier {
     final active = _container;
     if (active == null || _devices.isEmpty) return const [];
     return active.schedulerService.suggest(Household(_devices), _strings);
+  }
+
+  WhatIfResult? simulate(Scenario scenario) {
+    final active = _container;
+    if (active == null || _devices.isEmpty) return null;
+    return active.whatIfSimulator.simulate(Household(_devices), scenario);
   }
 
   void setLanguage(AppLanguage language) {

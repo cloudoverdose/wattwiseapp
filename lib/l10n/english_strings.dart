@@ -360,4 +360,34 @@ class EnglishStrings extends AppStrings {
 
   @override
   String get noneLabel => 'None';
+
+  @override
+  String get chooseDevice => 'Choose a device';
+
+  @override
+  String currentValue(String value) => 'Current: $value';
+
+  @override
+  String get buttonReset => 'Reset';
+
+  @override
+  String get resultBefore => 'Before';
+
+  @override
+  String get resultAfter => 'After';
+
+  @override
+  String saveSentence(String kwh, String money) =>
+      'You would save about $kwh kWh and $money per month.';
+
+  @override
+  String extraSentence(String kwh, String money) =>
+      'This would use about $kwh kWh and $money more per month.';
+
+  @override
+  String get whatIfHint => 'Change a value to see the savings.';
+
+  @override
+  String get simulationNote =>
+      'This is only a simulation. Your devices stay unchanged.';
 }

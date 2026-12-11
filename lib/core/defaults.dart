@@ -3,8 +3,10 @@ const double defaultTariffPerKwh = 1444.70;
 
 const double minHoursPerDay = 0.0;
 const double maxHoursPerDay = 24.0;
+const double whatIfHoursStep = 0.5;
 const int minDaysPerMonth = 0;
 const int maxDaysPerMonth = 31;
+const int whatIfDaysStep = 1;
 const double wattsPerKilowatt = 1000.0;
 
 const int minPasswordLength = 8;

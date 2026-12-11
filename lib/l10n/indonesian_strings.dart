@@ -361,4 +361,34 @@ class IndonesianStrings extends AppStrings {
 
   @override
   String get noneLabel => 'Tidak ada';
+
+  @override
+  String get chooseDevice => 'Pilih perangkat';
+
+  @override
+  String currentValue(String value) => 'Saat ini: $value';
+
+  @override
+  String get buttonReset => 'Atur ulang';
+
+  @override
+  String get resultBefore => 'Sebelum';
+
+  @override
+  String get resultAfter => 'Sesudah';
+
+  @override
+  String saveSentence(String kwh, String money) =>
+      'Kamu bisa hemat sekitar $kwh kWh dan $money per bulan.';
+
+  @override
+  String extraSentence(String kwh, String money) =>
+      'Ini akan memakai sekitar $kwh kWh dan $money lebih banyak per bulan.';
+
+  @override
+  String get whatIfHint => 'Ubah salah satu nilai untuk melihat penghematan.';
+
+  @override
+  String get simulationNote =>
+      'Ini hanya simulasi. Data perangkatmu tidak berubah.';
 }
