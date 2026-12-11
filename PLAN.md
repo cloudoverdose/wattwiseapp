@@ -35,7 +35,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 
 | Slice | Isi | PIC | Status |
 |---|---|---|---|
-| S0 | Setup proyek | Nina | Belum |
+| S0 | Setup proyek | Nina | Menunggu cek |
 | S1 | Model, exception, l10n | Denis | Belum |
 | S2 | Hitung kWh dan biaya | Denis | Belum |
 | S3 | Database, repository, service dasar | Nina | Belum |
@@ -152,7 +152,7 @@ Diisi agen di akhir tiap slice, diperiksa oleh kita.
 
 | Tanggal | Slice | `flutter analyze` | `flutter test` | Cek lapisan | Catatan |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-12-11 | S0 | Lolos (No issues found) | Lolos (1/1 tes hijau) | Kosong (lolos) | Folder `lib/` sesuai ARCHITECTURE.md dibuat (dengan `.gitkeep`), `main.dart` menyalakan `sqflite_common_ffi` di desktop dan menampilkan jendela kosong, `.gitignore` standar sudah ada, `widget_test.dart` disesuaikan. Cek manual `flutter run -d windows` di semua laptop anggota belum dijalankan. |
 
 ## 6. Pertanyaan terbuka
 
