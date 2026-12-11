@@ -393,6 +393,7 @@ Catatan:
 | `path_provider` | Folder penyimpanan database di Windows dan Android (`getApplicationSupportDirectory`). Jangan pakai `getDatabasesPath()` di aplikasi, hasilnya tidak cocok untuk app desktop |
 | `crypto` | Hash SHA-256 untuk kata sandi (dengan salt acak per akun) |
 | `flutter_localizations` (sdk: flutter) | Teks widget bawaan Flutter ikut bahasa (lihat bagian l10n). Paket bawaan SDK. Hanya di-import di `app/` dan `main.dart` |
+| `material_ui` | Widget dan tema Material (dulu `package:flutter/material.dart`, sekarang paket resmi terpisah dari flutter.dev). Bawaan `flutter create`. Hanya di-import di `app/`, `ui/`, dan `main.dart` |
 | `flutter_test` / `test` | Pengujian |
 
 Kunci versi di `pubspec.yaml` (tulis versi persis, tanpa `^`, sesuai hasil `flutter pub get` yang sudah berjalan di semua laptop). `sqflite_common_ffi` versi 2.4 ke atas membawa SQLite lewat build hooks, jadi tidak perlu menyalin `sqlite3.dll`. Build hooks jalan lewat `flutter run`, `flutter test`, dan `flutter build`; jalankan salah satunya minimal sekali. Versi lama (di bawah 2.4) di mode release butuh `sqlite3.dll` di folder yang sama dengan `.exe`. Di `main.dart` untuk Windows: panggil `sqfliteFfiInit()` lalu set `databaseFactory = databaseFactoryFfi`. Jangan jalankan di web.

@@ -12,7 +12,7 @@ Aplikasi Flutter (Dart) untuk audit listrik rumah tangga. Tugas UAS PBO, hasil a
 ## Aturan
 
 1. Kerjakan satu slice. Jangan mulai slice berikutnya.
-2. Folder `lib/models`, `lib/exceptions`, `lib/services`, `lib/l10n` **dilarang** meng-import `package:flutter`, `sqflite`, atau `dart:io`.
+2. Folder `lib/models`, `lib/exceptions`, `lib/services`, `lib/l10n` **dilarang** meng-import `package:flutter`, `package:material_ui`, `package:cupertino_ui`, `sqflite`, atau `dart:io`.
 3. Service hanya bergantung pada kelas abstrak repository, dirakit di `AppContainer`. Tidak ada `Sqlite...Repository()` di dalam service.
 4. Tidak ada rumus atau angka (tarif, ambang boros, batas jam, blok progresif, panjang kata sandi) di UI atau di dalam logika. Semua angka ada di `core/defaults.dart`.
 5. Semua teks yang tampil lewat `AppStrings`, ditulis di English dan Indonesia sekaligus.
@@ -38,11 +38,10 @@ Cek lapisan, hasilnya harus kosong:
 
 ```
 # macOS atau Linux
-grep -rE "package:flutter|sqflite|dart:io" lib/models lib/exceptions lib/services lib/l10n
+grep -rE "package:flutter|package:material_ui|package:cupertino_ui|sqflite|dart:io" lib/models lib/exceptions lib/services lib/l10n
 
 # Windows PowerShell
-Get-ChildItem lib/models,lib/exceptions,lib/services,lib/l10n -Recurse -Filter *.dart | Select-String -Pattern "package:flutter|sqflite|dart:io"
-```
+Get-ChildItem lib/models,lib/exceptions,lib/services,lib/l10n -Recurse -Filter *.dart | Select-String -Pattern "package:flutter|package:material_ui|package:cupertino_ui|sqflite|dart:io"
 
 ## Cara kerja per slice
 
