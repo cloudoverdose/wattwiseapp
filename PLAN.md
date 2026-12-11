@@ -44,7 +44,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Selesai |
 | S6b | Login & Register | Nina | Selesai |
 | S6c | Manage Devices | Nina | Selesai |
-| S6d | Audit Results | Nadin | Menunggu cek |
+| S6d | Audit Results | Nadin | Selesai |
 | S6e | Dashboard | Nadin | Belum |
 | S6f | What-If Simulator (layar) | Denis | Belum |
 | S6g | Poles: gelap, Indonesia, lebar, skala teks | Febby | Belum |
