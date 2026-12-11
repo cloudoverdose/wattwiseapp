@@ -45,7 +45,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S6b | Login & Register | Nina | Selesai |
 | S6c | Manage Devices | Nina | Selesai |
 | S6d | Audit Results | Nadin | Selesai |
-| S6e | Dashboard | Nadin | Menunggu cek |
+| S6e | Dashboard | Nadin | Selesai |
 | S6f | What-If Simulator (layar) | Denis | Belum |
 | S6g | Poles: gelap, Indonesia, lebar, skala teks | Febby | Belum |
 | S7 | Tes, rapikan, demo, laporan | Febby | Belum |
