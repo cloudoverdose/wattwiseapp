@@ -38,7 +38,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S0 | Setup proyek | Nina | Selesai |
 | S1 | Model, exception, l10n | Denis | Selesai |
 | S2 | Hitung kWh dan biaya | Denis | Selesai |
-| S3 | Database, repository, service dasar | Nina | Menunggu cek |
+| S3 | Database, repository, service dasar | Nina | Selesai |
 | S4 | Waste Detector, audit, saran jadwal | Nadin | Belum |
 | S5 | What-If Simulator | Denis | Belum |
 | S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Belum |
@@ -159,6 +159,7 @@ Diisi agen di akhir tiap slice, diperiksa oleh kita.
 
 ## 6. Pertanyaan terbuka
 | 1 | S2 | BlockRateCostStrategy memakai satu batas blok (200 kWh, pengali 1,25) dari defaults.dart, bukan daftar blok seperti ARCHITECTURE bagian 3.5. Diterima? | Diterima. Cukup untuk demo, PRD 7.8 memang cuma punya satu batas. Ditulis di laporan. |
+| 2 | S3 | Ada InMemoryUserRepository dan InMemoryAuditRepository di luar daftar ARCHITECTURE bagian 2. Dipertahankan? | Dipertahankan, hanya untuk unit test. Guest tetap tanpa AuditRepository (ARCHITECTURE 3.6). |
 
 Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab.
 
