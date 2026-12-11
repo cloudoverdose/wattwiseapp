@@ -37,7 +37,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 |---|---|---|---|
 | S0 | Setup proyek | Nina | Selesai |
 | S1 | Model, exception, l10n | Denis | Selesai |
-| S2 | Hitung kWh dan biaya | Denis | Menunggu cek |
+| S2 | Hitung kWh dan biaya | Denis | Selesai |
 | S3 | Database, repository, service dasar | Nina | Belum |
 | S4 | Waste Detector, audit, saran jadwal | Nadin | Belum |
 | S5 | What-If Simulator | Denis | Belum |
@@ -157,6 +157,7 @@ Diisi agen di akhir tiap slice, diperiksa oleh kita.
 | 2026-12-11 | S2 | Lolos (No issues found) | Lolos (26/26 tes hijau) | Kosong (lolos) | `CostStrategy`, `FlatRateCostStrategy`, `BlockRateCostStrategy`, `ElectricityCalculator`, `SampleData`, konstanta data contoh di `defaults.dart`, dan `electricity_calculator_test` (312 kWh, flat ~Rp450.746, AC ~Rp312.055, progresif ~Rp491.198). Cek manual kecocokan angka dengan PRD 7.6 dan 7.8 menunggu pengguna. |
 
 ## 6. Pertanyaan terbuka
+| 1 | S2 | BlockRateCostStrategy memakai satu batas blok (200 kWh, pengali 1,25) dari defaults.dart, bukan daftar blok seperti ARCHITECTURE bagian 3.5. Diterima? | Diterima. Cukup untuk demo, PRD 7.8 memang cuma punya satu batas. Ditulis di laporan. |
 
 Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab.
 
