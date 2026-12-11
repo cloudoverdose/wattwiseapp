@@ -1,0 +1,89 @@
+import '../exceptions/error_code.dart';
+import '../models/cost_method.dart';
+import '../models/device_type.dart';
+import '../models/waste_finding.dart';
+import 'app_language.dart';
+import 'english_strings.dart';
+import 'indonesian_strings.dart';
+
+abstract class AppStrings {
+  const AppStrings();
+
+  factory AppStrings.of(AppLanguage language) {
+    switch (language) {
+      case AppLanguage.en:
+        return const EnglishStrings();
+      case AppLanguage.id:
+        return const IndonesianStrings();
+    }
+  }
+
+  String get thousandsSeparator;
+  String get decimalSeparator;
+
+  String deviceTypeLabel(DeviceType type);
+  String costMethodLabel(CostMethod method);
+  String wasteReasonLabel(WasteReason reason);
+  String errorMessage(ErrorCode code);
+
+  String get adviceAc;
+  String get adviceRefrigerator;
+  String get adviceWashingMachine;
+  String get adviceFan;
+  String get adviceLamp;
+  String get adviceOther;
+
+  String get scheduleAc;
+  String get scheduleWashingMachine;
+
+  String formatNumber(double value, {int decimals = 1}) {
+    final fixed = value.abs().toStringAsFixed(decimals);
+    final parts = fixed.split('.');
+    final intPart = _groupThousands(parts[0], thousandsSeparator);
+    final isZero = double.parse(fixed) == 0;
+    final sign = value < 0 && !isZero ? '-' : '';
+    if (parts.length == 1) {
+      return '$sign$intPart';
+    }
+    return '$sign$intPart$decimalSeparator${parts[1]}';
+  }
+
+  String formatMoney(double value, {int decimals = 0}) {
+    final formatted = formatNumber(value, decimals: decimals);
+    if (formatted.startsWith('-')) {
+      return '-Rp${formatted.substring(1)}';
+    }
+    return 'Rp$formatted';
+  }
+
+  double? parseNumber(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return null;
+    if (!RegExp(r'^[+-]?(\d+([.,]\d+)?|[.,]\d+)$').hasMatch(trimmed)) {
+      return null;
+    }
+    return double.tryParse(trimmed.replaceAll(',', '.'));
+  }
+
+  String formatDateTime(DateTime value) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    final y = value.year.toString().padLeft(4, '0');
+    return '$y-${two(value.month)}-${two(value.day)} '
+        '${two(value.hour)}:${two(value.minute)}';
+  }
+
+  static String _groupThousands(String digits, String separator) {
+    if (digits.length <= 3) return digits;
+    final buffer = StringBuffer();
+    final remainder = digits.length % 3;
+    if (remainder > 0) {
+      buffer.write(digits.substring(0, remainder));
+      buffer.write(separator);
+    }
+    for (var i = remainder; i < digits.length; i += 3) {
+      if (i > remainder) buffer.write(separator);
+      buffer.write(digits.substring(i, i + 3));
+    }
+    return buffer.toString();
+  }
+}

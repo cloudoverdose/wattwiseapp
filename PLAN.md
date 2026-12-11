@@ -36,7 +36,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | Slice | Isi | PIC | Status |
 |---|---|---|---|
 | S0 | Setup proyek | Nina | Selesai |
-| S1 | Model, exception, l10n | Denis | Belum |
+| S1 | Model, exception, l10n | Denis | Menunggu cek |
 | S2 | Hitung kWh dan biaya | Denis | Belum |
 | S3 | Database, repository, service dasar | Nina | Belum |
 | S4 | Waste Detector, audit, saran jadwal | Nadin | Belum |
@@ -153,6 +153,7 @@ Diisi agen di akhir tiap slice, diperiksa oleh kita.
 | Tanggal | Slice | `flutter analyze` | `flutter test` | Cek lapisan | Catatan |
 |---|---|---|---|---|---|
 | 2026-12-11 | S0 | Lolos (No issues found) | Lolos (1/1 tes hijau) | Kosong (lolos) | Folder `lib/` sesuai ARCHITECTURE.md dibuat (dengan `.gitkeep`), `main.dart` menyalakan `sqflite_common_ffi` di desktop dan menampilkan jendela kosong, `.gitignore` standar sudah ada, `widget_test.dart` disesuaikan. Cek manual `flutter run -d windows` di semua laptop anggota belum dijalankan. |
+| 2026-12-11 | S1 | Lolos (No issues found) | Lolos (20/20 tes hijau) | Kosong (lolos) | `core/defaults.dart`, `exceptions/*` (6 file), `l10n/*` (4 file, teks model/error/rekomendasi/jadwal + format & parse angka/tanggal), `models/*` (20 file), serta `device_test`, `household_test`, `strings_test`. Teks UI menyusul di S6. Cek manual baca `device.dart` menunggu pengguna. |
 
 ## 6. Pertanyaan terbuka
 

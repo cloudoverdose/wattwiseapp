@@ -1,0 +1,109 @@
+import '../exceptions/error_code.dart';
+import '../models/cost_method.dart';
+import '../models/device_type.dart';
+import '../models/waste_finding.dart';
+import 'app_strings.dart';
+
+class IndonesianStrings extends AppStrings {
+  const IndonesianStrings();
+
+  @override
+  String get thousandsSeparator => '.';
+
+  @override
+  String get decimalSeparator => ',';
+
+  @override
+  String deviceTypeLabel(DeviceType type) {
+    switch (type) {
+      case DeviceType.ac:
+        return 'AC';
+      case DeviceType.refrigerator:
+        return 'Kulkas';
+      case DeviceType.washingMachine:
+        return 'Mesin Cuci';
+      case DeviceType.fan:
+        return 'Kipas Angin';
+      case DeviceType.lamp:
+        return 'Lampu';
+      case DeviceType.other:
+        return 'Lainnya';
+    }
+  }
+
+  @override
+  String costMethodLabel(CostMethod method) {
+    switch (method) {
+      case CostMethod.flat:
+        return 'Tarif flat';
+      case CostMethod.progressive:
+        return 'Blok progresif';
+    }
+  }
+
+  @override
+  String wasteReasonLabel(WasteReason reason) {
+    switch (reason) {
+      case WasteReason.highShare:
+        return 'Porsi pemakaian tinggi dari total';
+      case WasteReason.overHours:
+        return 'Dipakai lebih lama dari jam yang disarankan';
+    }
+  }
+
+  @override
+  String errorMessage(ErrorCode code) {
+    switch (code) {
+      case ErrorCode.invalidPower:
+        return 'Daya harus lebih dari 0 watt.';
+      case ErrorCode.invalidHours:
+        return 'Jam pakai per hari harus antara 0 dan 24.';
+      case ErrorCode.invalidDays:
+        return 'Hari pakai per bulan harus antara 0 dan 31.';
+      case ErrorCode.invalidTariff:
+        return 'Tarif harus lebih dari 0.';
+      case ErrorCode.invalidPassword:
+        return 'Kata sandi minimal 8 karakter.';
+      case ErrorCode.emailAlreadyRegistered:
+        return 'Email ini sudah terdaftar.';
+      case ErrorCode.loginFailed:
+        return 'Email atau kata sandi salah.';
+      case ErrorCode.databaseFailed:
+        return 'Tidak bisa mengakses database. Silakan coba lagi.';
+    }
+  }
+
+  @override
+  String get adviceAc =>
+      'Atur suhu di 24-26 °C dan kurangi jam pemakaian. '
+      'Bersihkan filter secara rutin.';
+
+  @override
+  String get adviceRefrigerator =>
+      'Periksa karet pintu dan jangan diisi terlalu penuh. '
+      'Jangan simpan makanan panas di dalamnya.';
+
+  @override
+  String get adviceWashingMachine =>
+      'Cuci dengan beban penuh dan hindari mencuci terlalu sering.';
+
+  @override
+  String get adviceFan => 'Matikan saat ruangan kosong.';
+
+  @override
+  String get adviceLamp =>
+      'Ganti dengan lampu LED dan matikan saat tidak dipakai.';
+
+  @override
+  String get adviceOther => 'Cabut dari stopkontak saat tidak dipakai.';
+
+  @override
+  String get scheduleAc =>
+      'Gunakan di sore atau malam hari saat ruangan lebih sejuk, '
+      'dan hindari jam terpanas.';
+
+  @override
+  String get scheduleWashingMachine =>
+      'Cuci di siang hari atau akhir pekan sekaligus dalam satu kali, '
+      'bukan menyebar sepanjang minggu.';
+}

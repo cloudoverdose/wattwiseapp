@@ -1,0 +1,4 @@
+enum CostMethod {
+  flat,
+  progressive,
+}

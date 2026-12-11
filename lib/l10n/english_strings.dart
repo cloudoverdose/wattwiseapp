@@ -1,0 +1,109 @@
+import '../exceptions/error_code.dart';
+import '../models/cost_method.dart';
+import '../models/device_type.dart';
+import '../models/waste_finding.dart';
+import 'app_strings.dart';
+
+class EnglishStrings extends AppStrings {
+  const EnglishStrings();
+
+  @override
+  String get thousandsSeparator => ',';
+
+  @override
+  String get decimalSeparator => '.';
+
+  @override
+  String deviceTypeLabel(DeviceType type) {
+    switch (type) {
+      case DeviceType.ac:
+        return 'Air Conditioner';
+      case DeviceType.refrigerator:
+        return 'Refrigerator';
+      case DeviceType.washingMachine:
+        return 'Washing Machine';
+      case DeviceType.fan:
+        return 'Fan';
+      case DeviceType.lamp:
+        return 'Lamp';
+      case DeviceType.other:
+        return 'Other';
+    }
+  }
+
+  @override
+  String costMethodLabel(CostMethod method) {
+    switch (method) {
+      case CostMethod.flat:
+        return 'Flat rate';
+      case CostMethod.progressive:
+        return 'Progressive blocks';
+    }
+  }
+
+  @override
+  String wasteReasonLabel(WasteReason reason) {
+    switch (reason) {
+      case WasteReason.highShare:
+        return 'High share of total usage';
+      case WasteReason.overHours:
+        return 'Used longer than the recommended hours';
+    }
+  }
+
+  @override
+  String errorMessage(ErrorCode code) {
+    switch (code) {
+      case ErrorCode.invalidPower:
+        return 'Power must be greater than 0 watts.';
+      case ErrorCode.invalidHours:
+        return 'Hours per day must be between 0 and 24.';
+      case ErrorCode.invalidDays:
+        return 'Days per month must be between 0 and 31.';
+      case ErrorCode.invalidTariff:
+        return 'Tariff must be greater than 0.';
+      case ErrorCode.invalidPassword:
+        return 'Password must be at least 8 characters.';
+      case ErrorCode.emailAlreadyRegistered:
+        return 'This email is already registered.';
+      case ErrorCode.loginFailed:
+        return 'Incorrect email or password.';
+      case ErrorCode.databaseFailed:
+        return 'Could not access the database. Please try again.';
+    }
+  }
+
+  @override
+  String get adviceAc =>
+      'Set the temperature to 24-26 °C and reduce usage hours. '
+      'Clean the filter regularly.';
+
+  @override
+  String get adviceRefrigerator =>
+      'Check the door seal and avoid overfilling. '
+      'Do not store hot food inside.';
+
+  @override
+  String get adviceWashingMachine =>
+      'Run it with a full load and avoid washing too often.';
+
+  @override
+  String get adviceFan => 'Turn it off when the room is empty.';
+
+  @override
+  String get adviceLamp =>
+      'Switch to LED bulbs and turn them off when not in use.';
+
+  @override
+  String get adviceOther => 'Unplug it when not in use.';
+
+  @override
+  String get scheduleAc =>
+      'Use it in the evening or at night when the room is cooler, '
+      'and avoid the hottest hours of the day.';
+
+  @override
+  String get scheduleWashingMachine =>
+      'Wash during the day or on weekends in one batch '
+      'instead of spreading loads across the week.';
+}
