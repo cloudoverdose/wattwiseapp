@@ -66,6 +66,16 @@ void main() {
       expect(id.formatNumber(312.0), '312,0');
     });
 
+    test('formatMeasure and formatInputNumber omit trailing .0 for whole values',
+        () {
+      expect(en.formatMeasure(1200.0), '1,200');
+      expect(id.formatMeasure(1200.0), '1.200');
+      expect(en.formatMeasure(7.5), '7.5');
+      expect(id.formatMeasure(7.5), '7,5');
+      expect(en.formatInputNumber(1200.0), '1200');
+      expect(id.formatInputNumber(7.5), '7.5');
+    });
+
     test('parseNumber accepts dot or comma decimal and rejects thousands', () {
       expect(en.parseNumber('1,5'), closeTo(1.5, 0.0001));
       expect(en.parseNumber('1.5'), closeTo(1.5, 0.0001));

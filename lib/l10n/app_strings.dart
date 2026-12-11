@@ -160,6 +160,14 @@ abstract class AppStrings {
     return 'Rp$formatted';
   }
 
+  String formatMeasure(double value) =>
+      formatNumber(value, decimals: _compactDecimals(value));
+
+  String formatInputNumber(double value) =>
+      value.toStringAsFixed(_compactDecimals(value));
+
+  int _compactDecimals(double value) => value % 1 == 0 ? 0 : 1;
+
   double? parseNumber(String raw) {
     final trimmed = raw.trim();
     if (trimmed.isEmpty) return null;

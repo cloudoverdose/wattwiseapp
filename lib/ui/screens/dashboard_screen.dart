@@ -37,8 +37,6 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  static const Duration _snackDuration = Duration(seconds: 3);
-
   final _tariffFormKey = GlobalKey<FormState>();
   late final TextEditingController _tariffController;
   late double _syncedTariff;
@@ -90,7 +88,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ..showSnackBar(
         SnackBar(
           content: Text(message),
-          duration: _snackDuration,
+          duration: wattSnackDuration,
         ),
       );
   }

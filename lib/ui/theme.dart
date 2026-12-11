@@ -20,6 +20,7 @@ const double wattBottomButtonClearance = 88.0;
 
 const Duration wattTabDuration = Duration(milliseconds: 200);
 const Duration wattBarDuration = Duration(milliseconds: 400);
+const Duration wattSnackDuration = Duration(seconds: 3);
 
 double wattPagePadding(double viewportWidth) =>
     viewportWidth >= wattWideBreakpoint ? wattSpaceXl : wattSpaceLg;

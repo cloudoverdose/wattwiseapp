@@ -29,7 +29,6 @@ class WhatIfScreen extends StatefulWidget {
 }
 
 class _WhatIfScreenState extends State<WhatIfScreen> {
-  static const Duration _snackDuration = Duration(seconds: 3);
   static const double _unchangedEpsilon = 0.0001;
 
   int? _selectedDeviceId;
@@ -44,7 +43,7 @@ class _WhatIfScreenState extends State<WhatIfScreen> {
       ..showSnackBar(
         SnackBar(
           content: Text(message),
-          duration: _snackDuration,
+          duration: wattSnackDuration,
         ),
       );
   }
@@ -86,9 +85,6 @@ class _WhatIfScreenState extends State<WhatIfScreen> {
     }
     return selected;
   }
-
-  String _formatMeasure(AppStrings strings, double value) =>
-      strings.formatNumber(value, decimals: value % 1 == 0 ? 0 : 1);
 
   Future<void> _openAddDevice() async {
     final saved = await DeviceFormSheet.show(
@@ -216,9 +212,9 @@ class _WhatIfScreenState extends State<WhatIfScreen> {
           StepperField(
             key: const ValueKey('whatif_hours_stepper'),
             label: strings.fieldHours,
-            displayValue: _formatMeasure(strings, _hours),
+            displayValue: strings.formatMeasure(_hours),
             currentLabel: strings.currentValue(
-              _formatMeasure(strings, selected.hoursPerDay),
+              strings.formatMeasure(selected.hoursPerDay),
             ),
             onDecrement: _hours > minHoursPerDay
                 ? () => setState(() {

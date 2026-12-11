@@ -106,10 +106,10 @@ class _DeviceFormSheetState extends State<DeviceFormSheet> {
       _type = initial.type;
       _nameController = TextEditingController(text: initial.name);
       _wattController = TextEditingController(
-        text: _formatInput(initial.watt),
+        text: widget.strings.formatInputNumber(initial.watt),
       );
       _hoursController = TextEditingController(
-        text: _formatInput(initial.hoursPerDay),
+        text: widget.strings.formatInputNumber(initial.hoursPerDay),
       );
       _daysController = TextEditingController(
         text: initial.daysPerMonth.toString(),
@@ -120,7 +120,9 @@ class _DeviceFormSheetState extends State<DeviceFormSheet> {
         text: widget.strings.deviceTypeLabel(_type),
       );
       _wattController = TextEditingController(
-        text: _type.defaultWatt != null ? _formatInput(_type.defaultWatt!) : '',
+        text: _type.defaultWatt != null
+            ? widget.strings.formatInputNumber(_type.defaultWatt!)
+            : '',
       );
       _hoursController = TextEditingController();
       _daysController = TextEditingController();
@@ -136,11 +138,6 @@ class _DeviceFormSheetState extends State<DeviceFormSheet> {
     super.dispose();
   }
 
-  String _formatInput(double value) {
-    final decimals = value % 1 == 0 ? 0 : 1;
-    return value.toStringAsFixed(decimals);
-  }
-
   void _onTypeChanged(DeviceType? next) {
     if (next == null) return;
     setState(() {
@@ -150,8 +147,9 @@ class _DeviceFormSheetState extends State<DeviceFormSheet> {
           _nameController.text = widget.strings.deviceTypeLabel(next);
         }
         if (!_wattEdited) {
-          _wattController.text =
-              next.defaultWatt != null ? _formatInput(next.defaultWatt!) : '';
+          _wattController.text = next.defaultWatt != null
+              ? widget.strings.formatInputNumber(next.defaultWatt!)
+              : '';
         }
       }
     });

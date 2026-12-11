@@ -25,18 +25,13 @@ class ManageDevicesScreen extends StatefulWidget {
 }
 
 class _ManageDevicesScreenState extends State<ManageDevicesScreen> {
-  static const Duration _snackDuration = Duration(seconds: 3);
-
-  String _formatMeasure(AppStrings strings, double value) =>
-      strings.formatNumber(value, decimals: value % 1 == 0 ? 0 : 1);
-
   void _showSnack(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
           content: Text(message),
-          duration: _snackDuration,
+          duration: wattSnackDuration,
         ),
       );
   }
@@ -291,8 +286,8 @@ class _ManageDevicesScreenState extends State<ManageDevicesScreen> {
                     const SizedBox(height: wattSpaceXs),
                     Text(
                       strings.deviceSummary(
-                        _formatMeasure(strings, device.watt),
-                        _formatMeasure(strings, device.hoursPerDay),
+                        strings.formatMeasure(device.watt),
+                        strings.formatMeasure(device.hoursPerDay),
                         device.daysPerMonth.toString(),
                       ),
                       style: textTheme.bodySmall,

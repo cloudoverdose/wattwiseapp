@@ -181,3 +181,40 @@ Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab
 
 | 5 | S6c | Tombol ubah dan hapus di baris bawah kartu, bukan sebaris dengan kWh, supaya aman di lebar 390 dan skala teks 1,3. | Diterima. |
 | 6 | S6f | Konstanta langkah stepper (`0,5` untuk jam/hari dan `1` untuk hari/bulan) belum ada di `lib/core/defaults.dart`. Apakah boleh menambah `whatIfHoursStep = 0.5` dan `whatIfDaysStep = 1` di `lib/core/defaults.dart` sesuai DESIGN 6.5? | | Boleh. Tambah whatIfHoursStep = 0.5 dan whatIfDaysStep = 1 di defaults.dart, sumber DESIGN.md 6.5. Batas min dan maks stepper memakai konstanta jam dan hari yang sudah ada di defaults.dart, jangan dibuat ulang.
+
+### Temuan Code Review (`AGENTS.md` & `ARCHITECTURE.md`)
+
+7. **Pelanggaran lapisan (`AGENTS.md` #2, `ARCHITECTURE.md` §1):**
+   - `models`, `exceptions`, `services`, dan `l10n` **bersih** (tidak meng-import Flutter, `material_ui`, `cupertino_ui`, `sqflite`, atau `dart:io`).
+   - Di lapisan UI, `lib/ui/screens/what_if_screen.dart` meng-import `../../core/defaults.dart`, `../../services/scenario.dart`, dan `../../services/what_if_result.dart`, sedangkan `lib/ui/screens/audit_results_screen.dart` meng-import `../../services/schedule_suggestion.dart` (DTO berada di `services/`, bukan `models/`). Apakah perlu dipindah/dibungkus lewat `AppState`, atau dibiarkan sesuai `ARCHITECTURE.md` bagian 2? Diterima. Bukan pelanggaran. Aturan lapisan melarang models/services/l10n bergantung pada Flutter, bukan sebaliknya. UI memang harus membaca batas dari defaults.dart.
+
+8. **Angka dan logika di luar `core/defaults.dart` (`AGENTS.md` #4):**
+   - Aturan bisnis inti (tarif, ambang boros, batas jam, blok progresif, panjang kata sandi) **sudah seluruhnya** di `core/defaults.dart`.
+   - Di luar aturan bisnis inti, ada angka/perhitungan presentasi di UI:
+     - `lib/ui/screens/what_if_screen.dart:33`: `_unchangedEpsilon = 0.0001`.
+     - `lib/ui/widgets/share_bar.dart:27`: `(clamped * 100).round()`.
+     - `lib/ui/screens/dashboard_screen.dart:71, 353` dan `lib/ui/screens/audit_results_screen.dart:275`: `decimals: 2` / `toStringAsFixed(2)` untuk tarif.
+     - `lib/ui/screens/manage_devices_screen.dart:31`, `lib/ui/screens/what_if_screen.dart:91`, `lib/ui/widgets/device_form_sheet.dart:140`: logika format `value % 1 == 0 ? 0 : 1` berulang di 3 file UI.
+   - Apakah angka/format presentasi ini boleh tetap di UI atau perlu dipindah ke `AppStrings` / `defaults.dart`? Diterima, kecuali helper desimal yang terduplikasi di 3 file: satukan di satu tempat. Angka presentasi (persen x100, 2 desimal tarif, epsilon) bukan aturan bisnis.
+
+9. **Teks di luar `AppStrings` (`AGENTS.md` #5):**
+   - `lib/models/guest.dart:7`: `String get displayName => 'Guest';` (literal `'Guest'` di model, meski `DashboardScreen` memakai `strings.guestName`).
+   - `lib/ui/screens/dashboard_screen.dart:353`: akhiran `'/kWh'` digabung langsung ke string chip tarif (`'${strings.formatMoney(..., decimals: 2)}/kWh'`).
+   - `lib/ui/widgets/share_bar.dart:69`: `'$pct%'` ditulis langsung di UI (sementara label `Semantics`-nya lewat `strings.sharePercent(pct)`).
+   - `lib/ui/widgets/stepper_field.dart:66, 79`: `semanticLabel: '$label -'` dan `'$label +'` memakai literal `'-'` / `'+'` di widget.
+   - `lib/services/what_if_simulator.dart:18`: `'Device not found in household'` pada `ArgumentError.value` (bug pemrograman internal sesuai #3).
+   - Apakah 4 item di `Guest` dan UI (`Guest`, `'/kWh'`, `'$pct%'`, `'$label -'/'+'`) perlu dipindah ke `AppStrings` di S7? Perbaiki satu: sapaan Guest di Dashboard memakai AppStrings.guestName (kunci guestName ada di DESIGN bagian 9), bukan nama dari model. Sisanya diterima: '/kWh' dan '%' sama di dua bahasa, tanda - dan + tanpa kunci di DESIGN bagian 9, pesan ArgumentError tidak tampil ke pengguna.
+
+10. **Warna, jarak, radius, dan ukuran di luar `ui/theme.dart` (`AGENTS.md` #6):**
+    - Warna hampir bersih; satu pemakaian langsung adalah `Colors.transparent` di `lib/ui/widgets/pill_tabs.dart:60`.
+    - Ukuran, durasi, dan jarak tertentu belum dipusatkan ke `ui/theme.dart`: `_snackDuration = Duration(seconds: 3)` di 4 layar (`audit_results_screen.dart:35`, `dashboard_screen.dart:40`, `manage_devices_screen.dart:28`, `what_if_screen.dart:32`), `HeroImage` (`_minScreenHeight = 640.0`, `_imageHeight = 200.0` di `hero_image.dart:6-7`), `maxWidth: 480` (`device_form_sheet.dart:46`), kotak logo `72x72` & ikon `40` (`login_register_screen.dart:149-150, 158`), kotak ikon `44x44` (`device_icon.dart:36-37`), `EdgeInsets.only(top: 2)` (`audit_results_screen.dart:348`), serta ukuran ikon/indikator (`48`, `32`, `24`, `20`, `16`, `strokeWidth: 2`, `NavigationRail` divider `width: 1, thickness: 1`). Apakah mau dirapikan ke `ui/theme.dart` di S7? Perbaiki satu: durasi snackbar yang terduplikasi di 4 layar dipindah ke satu konstanta di theme.dart. Sisanya diterima: ukuran ikon dan kotak adalah ukuran komponen dari DESIGN, bukan token tema.
+
+11. **Lebih dari satu class/enum per file (`AGENTS.md` #7):**
+    - `lib/models/waste_finding.dart`: berisi `enum WasteReason` dan `class WasteFinding` (sejalan dengan `ARCHITECTURE.md` §2 & §3.1).
+    - `lib/ui/screens/login_register_screen.dart`: berisi `enum _AuthTab`, `LoginRegisterScreen`, dan `_LoginRegisterScreenState`.
+    - `lib/ui/widgets/primary_button.dart`: berisi `enum _PrimaryButtonKind` dan `PrimaryButton`.
+    - `lib/main.dart`, 5 screen, dan `lib/ui/widgets/device_form_sheet.dart`: masing-masing berisi pasangan `StatefulWidget` + `_...State` privat dalam satu file (pola standar Flutter agar `State` tetap privat).
+    - Apakah enum privat (`_AuthTab`, `_PrimaryButtonKind`) dan `WasteReason` dibiarkan atau dipisah? Diterima. Enum privat dan pasangan StatefulWidget + State adalah pola standar Flutter dan harus satu file karena privat. WasteReason sesuai ARCHITECTURE 3.1.
+
+12. **Service membuat repository sendiri (`AGENTS.md` #3):**
+    - **Tidak ada pelanggaran.** Semua service menerima abstraksi repository melalui constructor dan hanya dirakit di `lib/app/app_container.dart`. Bersih, tidak ada tindakan.

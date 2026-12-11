@@ -32,8 +32,6 @@ class AuditResultsScreen extends StatefulWidget {
 }
 
 class _AuditResultsScreenState extends State<AuditResultsScreen> {
-  static const Duration _snackDuration = Duration(seconds: 3);
-
   final Map<int, bool> _tipsExpanded = {};
   bool _saving = false;
 
@@ -43,7 +41,7 @@ class _AuditResultsScreenState extends State<AuditResultsScreen> {
       ..showSnackBar(
         SnackBar(
           content: Text(message),
-          duration: _snackDuration,
+          duration: wattSnackDuration,
         ),
       );
   }
