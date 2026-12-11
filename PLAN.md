@@ -41,7 +41,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S3 | Database, repository, service dasar | Nina | Selesai |
 | S4 | Waste Detector, audit, saran jadwal | Nadin | Selesai|
 | S5 | What-If Simulator | Denis | Selesai|
-| S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Menunggu cek |
+| S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Selesai |
 | S6b | Login & Register | Nina | Belum |
 | S6c | Manage Devices | Nina | Belum |
 | S6d | Audit Results | Nadin | Belum |
@@ -170,3 +170,5 @@ Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab
 | # | Slice | Pertanyaan | Jawaban |
 |---|---|---|---|
 | 3 | S5 | Jika `Scenario.deviceId` tidak ditemukan di `Household` pada `WhatIfSimulator.simulate()`, perilaku apa yang diinginkan: (A) lempar `StateError`/`ArgumentError`, atau (B) kembalikan hasil tanpa selisih (`kwhAfter == kwhBefore`, `costAfter == costBefore`)? | |Opsi 1: lempar ArgumentError. Kasus ini bug pemrograman, bukan input pengguna, karena layar What-If memilih perangkat dari daftar yang ada. Tidak perlu ErrorCode baru. Tambah satu tes untuk kasus ini.
+
+| 4 | S6a | GlobalMaterialLocalizations diambil dari material_ui karena versi flutter_localizations deprecated di Flutter 3.50.2. | Diterima. flutter_localizations tetap di pubspec. |
