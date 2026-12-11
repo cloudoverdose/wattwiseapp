@@ -39,7 +39,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S1 | Model, exception, l10n | Denis | Selesai |
 | S2 | Hitung kWh dan biaya | Denis | Selesai |
 | S3 | Database, repository, service dasar | Nina | Selesai |
-| S4 | Waste Detector, audit, saran jadwal | Nadin | Menunggu cek |
+| S4 | Waste Detector, audit, saran jadwal | Nadin | Selesai|
 | S5 | What-If Simulator | Denis | Belum |
 | S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Belum |
 | S6b | Login & Register | Nina | Belum |
