@@ -13,20 +13,22 @@ import 'washing_machine.dart';
 
 abstract class Device implements Calculable {
   final int? id;
-  String name;
+  String _name;
   double _watt;
   double _hoursPerDay;
   int _daysPerMonth;
 
   Device({
     this.id,
-    required this.name,
+    required String name,
     required double watt,
     required double hoursPerDay,
     required int daysPerMonth,
-  })  : _watt = watt,
+  })  : _name = name,
+        _watt = watt,
         _hoursPerDay = hoursPerDay,
         _daysPerMonth = daysPerMonth {
+    this.name = name;
     this.watt = watt;
     this.hoursPerDay = hoursPerDay;
     this.daysPerMonth = daysPerMonth;
@@ -91,6 +93,11 @@ abstract class Device implements Calculable {
         );
     }
   }
+
+  // Enkapsulasi konsisten dengan field lain.
+  // ignore: unnecessary_getters_setters
+  String get name => _name;
+  set name(String value) => _name = value;
 
   double get watt => _watt;
   set watt(double value) {
