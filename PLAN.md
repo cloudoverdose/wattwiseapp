@@ -47,7 +47,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S6d | Audit Results | Nadin | Selesai |
 | S6e | Dashboard | Nadin | Selesai |
 | S6f | What-If Simulator (layar) | Denis | Selesai |
-| S6g | Poles: gelap, Indonesia, lebar, skala teks | Febby | Belum |
+| S6g | Poles: gelap, Indonesia, lebar, skala teks | Febby | Menunggu cek |
 | S7 | Tes, rapikan, demo, laporan | Febby | Belum |
 
 ## 4. Detail slice
@@ -164,6 +164,7 @@ Diisi agen di akhir tiap slice, diperiksa oleh kita.
 | 2026-12-11 | S6d | Lolos (No issues found) | Lolos (73/73 tes hijau) | Kosong (lolos) | `AuditResultsScreen`, `ShareBar` (animasi 400ms & `Semantics` nama/persen/status boros), `WasteBadge` (ikon+teks), `scheduleSuggestions` di `AppState`, teks S6d EN/ID di `l10n`, integrasi tab Audit di `main.dart`, dan `audit_results_screen_test`. Cek manual data contoh, tips, jadwal, dan tombol Save audit Member vs Guest menunggu pengguna. |
 | 2026-12-11 | S6e | Lolos (No issues found) | Lolos (77/77 tes hijau) | Kosong (lolos) | `DashboardScreen`, `StatTile`, teks S6e EN/ID di `l10n`, `isExpanded: true` pada `DropdownButtonFormField`, integrasi tab Dashboard di `main.dart`, dan `dashboard_screen_test`. Cek manual ubah tarif, ganti Cost method, konfirmasi Sign out Guest, dan empty state menunggu pengguna. |
 | 2026-12-11 | S6f | Lolos (No issues found) | Lolos (80/80 tes hijau) | Kosong (lolos) | `WhatIfScreen`, `StepperField` (target 48x48, batas & langkah `whatIfHoursStep`/`whatIfDaysStep` dari `defaults.dart`), `simulate` di `AppState`, teks S6f EN/ID di `l10n`, integrasi tab What-If di `main.dart` (semua placeholder layar terhapus), dan `what_if_screen_test`. Cek manual AC 9->7 jam dan banner hemat/"more" menunggu pengguna. |
+| 2026-12-11 | S6g | Lolos (No issues found) | Lolos (86/86 tes hijau) | Kosong (lolos) | Temuan & perbaikan: `Align(topCenter)` di `AppShell` memberi batas tinggi longgar sehingga `Stack` pada `ManageDevicesScreen` dan `AuditResultsScreen` ikut menciut saat daftar pendek dan tombol utama tidak menempel di bawah; diperbaiki memakai `SizedBox.expand` + `Stack(fit: StackFit.expand)` + `Positioned.fill(SingleChildScrollView)` dengan padding bawah `wattBottomButtonClearance` (`88`). Verifikasi: `layout_polish_test` (tombol menempel & tidak ter-scroll, breakpoint `390`/`720`/`1024`, nol overflow di 5 layar untuk EN/ID, terang/gelap, skala teks `1.3`, serta elipsis 1 baris nama panjang) dan uji kelengkapan 94 kunci `DESIGN 9` di `strings_test` serta `theme_contrast_test` lolos; tampilan visual manual di desktop menunggu pengguna. |
 
 ## 6. Pertanyaan terbuka
 Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab.

@@ -185,77 +185,82 @@ class _ManageDevicesScreenState extends State<ManageDevicesScreen> {
     final textTheme = Theme.of(context).textTheme;
     final padding = wattPagePadding(MediaQuery.sizeOf(context).width);
 
-    return Stack(
-      children: [
-        SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(
-            padding,
-            padding,
-            padding,
-            devices.isEmpty ? padding : wattBottomButtonClearance,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                width: double.infinity,
-                child: Wrap(
-                  spacing: wattSpaceMd,
-                  runSpacing: wattSpaceSm,
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      strings.titleManageDevices,
-                      style: textTheme.headlineMedium,
+    return SizedBox.expand(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                padding,
+                padding,
+                padding,
+                devices.isEmpty ? padding : wattBottomButtonClearance,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    child: Wrap(
+                      spacing: wattSpaceMd,
+                      runSpacing: wattSpaceSm,
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          strings.titleManageDevices,
+                          style: textTheme.headlineMedium,
+                        ),
+                        if (devices.isNotEmpty)
+                          PrimaryButton.outlined(
+                            label: strings.buttonLoadSample,
+                            expand: false,
+                            onPressed: _loadSample,
+                          ),
+                      ],
                     ),
-                    if (devices.isNotEmpty)
-                      PrimaryButton.outlined(
+                  ),
+                  const SizedBox(height: wattSpaceLg),
+                  if (devices.isEmpty)
+                    EmptyState(
+                      icon: Icons.devices_other_rounded,
+                      title: strings.emptyDevicesTitle,
+                      body: strings.emptyDevicesBody,
+                      primaryAction: PrimaryButton.filled(
+                        label: strings.buttonAddDevice,
+                        icon: Icons.add_rounded,
+                        expand: false,
+                        onPressed: () => _openForm(),
+                      ),
+                      secondaryAction: PrimaryButton.outlined(
                         label: strings.buttonLoadSample,
                         expand: false,
                         onPressed: _loadSample,
                       ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: wattSpaceLg),
-              if (devices.isEmpty)
-                EmptyState(
-                  icon: Icons.devices_other_rounded,
-                  title: strings.emptyDevicesTitle,
-                  body: strings.emptyDevicesBody,
-                  primaryAction: PrimaryButton.filled(
-                    label: strings.buttonAddDevice,
-                    icon: Icons.add_rounded,
-                    expand: false,
-                    onPressed: () => _openForm(),
-                  ),
-                  secondaryAction: PrimaryButton.outlined(
-                    label: strings.buttonLoadSample,
-                    expand: false,
-                    onPressed: _loadSample,
-                  ),
-                )
-              else
-                for (var i = 0; i < devices.length; i++) ...[
-                  if (i > 0) const SizedBox(height: wattSpaceMd),
-                  _buildDeviceCard(devices[i], strings, textTheme),
+                    )
+                  else
+                    for (var i = 0; i < devices.length; i++) ...[
+                      if (i > 0) const SizedBox(height: wattSpaceMd),
+                      _buildDeviceCard(devices[i], strings, textTheme),
+                    ],
                 ],
-            ],
-          ),
-        ),
-        if (devices.isNotEmpty)
-          Positioned(
-            right: padding,
-            bottom: wattSpaceLg,
-            child: PrimaryButton.filled(
-              label: strings.buttonAddDevice,
-              icon: Icons.add_rounded,
-              expand: false,
-              onPressed: () => _openForm(),
+              ),
             ),
           ),
-      ],
+          if (devices.isNotEmpty)
+            Positioned(
+              right: padding,
+              bottom: wattSpaceLg,
+              child: PrimaryButton.filled(
+                label: strings.buttonAddDevice,
+                icon: Icons.add_rounded,
+                expand: false,
+                onPressed: () => _openForm(),
+              ),
+            ),
+        ],
+      ),
     );
   }
 

@@ -162,50 +162,58 @@ class _AuditResultsScreenState extends State<AuditResultsScreen> {
     };
     final suggestions = state.scheduleSuggestions;
 
-    return Stack(
-      children: [
-        SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(
-            padding,
-            padding,
-            padding,
-            isMember ? wattBottomButtonClearance : padding,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(strings.titleAuditResults, style: textTheme.headlineMedium),
-              const SizedBox(height: wattSpaceLg),
-              _buildSummaryCard(context, report, strings),
-              const SizedBox(height: wattSpaceLg),
-              for (var i = 0; i < sortedUsages.length; i++) ...[
-                if (i > 0) const SizedBox(height: wattSpaceMd),
-                _buildDeviceCard(
-                  context,
-                  usage: sortedUsages[i],
-                  finding: findingsByDevice[sortedUsages[i].device],
-                  strings: strings,
-                ),
-              ],
-              if (suggestions.isNotEmpty) ...[
-                const SizedBox(height: wattSpaceXl),
-                _buildScheduleSection(context, suggestions, strings),
-              ],
-            ],
-          ),
-        ),
-        if (isMember)
-          Positioned(
-            left: padding,
-            right: padding,
-            bottom: wattSpaceLg,
-            child: PrimaryButton.filled(
-              label: strings.buttonSaveAudit,
-              isLoading: _saving,
-              onPressed: _saving ? null : _saveAudit,
+    return SizedBox.expand(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                padding,
+                padding,
+                padding,
+                isMember ? wattBottomButtonClearance : padding,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    strings.titleAuditResults,
+                    style: textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: wattSpaceLg),
+                  _buildSummaryCard(context, report, strings),
+                  const SizedBox(height: wattSpaceLg),
+                  for (var i = 0; i < sortedUsages.length; i++) ...[
+                    if (i > 0) const SizedBox(height: wattSpaceMd),
+                    _buildDeviceCard(
+                      context,
+                      usage: sortedUsages[i],
+                      finding: findingsByDevice[sortedUsages[i].device],
+                      strings: strings,
+                    ),
+                  ],
+                  if (suggestions.isNotEmpty) ...[
+                    const SizedBox(height: wattSpaceXl),
+                    _buildScheduleSection(context, suggestions, strings),
+                  ],
+                ],
+              ),
             ),
           ),
-      ],
+          if (isMember)
+            Positioned(
+              left: padding,
+              right: padding,
+              bottom: wattSpaceLg,
+              child: PrimaryButton.filled(
+                label: strings.buttonSaveAudit,
+                isLoading: _saving,
+                onPressed: _saving ? null : _saveAudit,
+              ),
+            ),
+        ],
+      ),
     );
   }
 
