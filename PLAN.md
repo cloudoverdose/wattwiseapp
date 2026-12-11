@@ -36,7 +36,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | Slice | Isi | PIC | Status |
 |---|---|---|---|
 | S0 | Setup proyek | Nina | Selesai |
-| S1 | Model, exception, l10n | Denis | Menunggu cek |
+| S1 | Model, exception, l10n | Denis | Selesai |
 | S2 | Hitung kWh dan biaya | Denis | Belum |
 | S3 | Database, repository, service dasar | Nina | Belum |
 | S4 | Waste Detector, audit, saran jadwal | Nadin | Belum |
