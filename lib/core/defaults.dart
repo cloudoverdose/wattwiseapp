@@ -26,3 +26,24 @@ const double maxOtherHoursPerDay = 12.0;
 
 const double progressiveBlockLimitKwh = 200.0;
 const double progressiveOverLimitMultiplier = 1.25;
+
+// Sample household data from PRD section 7.6.
+const double sampleAcWatt = 800.0;
+const double sampleAcHoursPerDay = 9.0;
+const int sampleAcDaysPerMonth = 30;
+
+const double sampleRefrigeratorWatt = 100.0;
+const double sampleRefrigeratorHoursPerDay = 24.0;
+const int sampleRefrigeratorDaysPerMonth = 30;
+
+const double sampleWashingMachineWatt = 400.0;
+const double sampleWashingMachineHoursPerDay = 1.0;
+const int sampleWashingMachineDaysPerMonth = 12;
+
+const double sampleFanWatt = 50.0;
+const double sampleFanHoursPerDay = 8.0;
+const int sampleFanDaysPerMonth = 30;
+
+const double sampleLampWatt = 40.0;
+const double sampleLampHoursPerDay = 6.0;
+const int sampleLampDaysPerMonth = 30;
