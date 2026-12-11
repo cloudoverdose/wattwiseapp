@@ -42,7 +42,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S4 | Waste Detector, audit, saran jadwal | Nadin | Selesai|
 | S5 | What-If Simulator | Denis | Selesai|
 | S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Selesai |
-| S6b | Login & Register | Nina | Menunggu cek |
+| S6b | Login & Register | Nina | Selesai |
 | S6c | Manage Devices | Nina | Belum |
 | S6d | Audit Results | Nadin | Belum |
 | S6e | Dashboard | Nadin | Belum |
