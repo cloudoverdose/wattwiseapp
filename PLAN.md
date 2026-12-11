@@ -43,7 +43,7 @@ Kalau waktu tidak cukup, bagian yang boleh dipotong, urut dari yang pertama: F6 
 | S5 | What-If Simulator | Denis | Selesai|
 | S6a | Fondasi UI: tema, state, kerangka, widget dasar | Febby | Selesai |
 | S6b | Login & Register | Nina | Selesai |
-| S6c | Manage Devices | Nina | Menunggu cek |
+| S6c | Manage Devices | Nina | Selesai |
 | S6d | Audit Results | Nadin | Belum |
 | S6e | Dashboard | Nadin | Belum |
 | S6f | What-If Simulator (layar) | Denis | Belum |
@@ -174,3 +174,5 @@ Diisi agen saat dokumen tidak jelas atau saling bertentangan. Kita yang menjawab
 | 3 | S5 | Jika `Scenario.deviceId` tidak ditemukan di `Household` pada `WhatIfSimulator.simulate()`, perilaku apa yang diinginkan: (A) lempar `StateError`/`ArgumentError`, atau (B) kembalikan hasil tanpa selisih (`kwhAfter == kwhBefore`, `costAfter == costBefore`)? | |Opsi 1: lempar ArgumentError. Kasus ini bug pemrograman, bukan input pengguna, karena layar What-If memilih perangkat dari daftar yang ada. Tidak perlu ErrorCode baru. Tambah satu tes untuk kasus ini.
 
 | 4 | S6a | GlobalMaterialLocalizations diambil dari material_ui karena versi flutter_localizations deprecated di Flutter 3.50.2. | Diterima. flutter_localizations tetap di pubspec. |
+
+| 5 | S6c | Tombol ubah dan hapus di baris bawah kartu, bukan sebaris dengan kWh, supaya aman di lebar 390 dan skala teks 1,3. | Diterima. |
